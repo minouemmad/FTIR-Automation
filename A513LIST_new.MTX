@@ -1,0 +1,1336 @@
+VARIABLES SECTION
+
+STRING <Title0> = 'A513List.mtx:  Series of A513 Measurements';
+STRING <Version Info> = 'A513List.mtx  Vs. 2.4  22.12.2009';
+STRING <Macro name> = 'A513List.mtx';
+STRING <R1> = '=================Predefined values: ===============';
+*STRING <A121 Adress 1> = '62';
+*STRING <A121 Adress 2> = '40';
+STRING <R2> = '====================Adress Info by RDE 31.3.08=====';
+BUTTON <== Start Reference Measurements ==> = Goto (L_Meas_Ref);
+BUTTON <== Start Sample Measurements ==> = Goto (L_Meas_Spl);
+BUTTON <Setup XRTA Parameters> = Goto (L_Setup_XRTA);
+BUTTON <Run XRTA Rotation Now> = Goto (L_Run_XRTA_Now);
+*STRING <Sample name> = 'InAs';
+*STRING <Sample form> = 'InAs_ATR_Mylar';
+*STRING <Operator name> = 'Mohit';
+*STRING <Measurement Path> = 'D:\Data\InAs ATR';
+*STRING <Sample Filename Stem> = 'InAs_ATR_Mylar';
+STRING <Azimuthal Angles File> = 'D:\Data\Data - through 2305\azimuthal_angles.txt';
+STRING <Azimuthal Angles Path and File> = 'D:\Data\Data - through 2305\azimuthal_angles.txt';
+STRING <Azimuthal Angles Path> = 'D:\Data\Data - through 2305';
+STRING <Azimuthal Angles Filename> = 'azimuthal_angles.txt';
+STRING <XRTA Command Path> = 'C:\XRTA_Control';
+*STRING <XRTA Python Script> = 'move_stage.py';
+*NUMERIC <XRTA Settling Time> = 5.000000000000000;
+*BOOL <Enable XRTA Rotation> = TRUE;
+*STRING <Azimuthal Angles Content> = '0';
+*NUMERIC <Number of Azimuthal Angles> = 3.000000000000000;
+*NUMERIC <Current Azimuthal Index> = 2.000000000000000;
+*NUMERIC <Current Azimuthal Angle> = 40.000000000000000;
+*STRING <XRTA Return Code> = '0';
+*STRING <XRTA Message> = 'Stage at 40 deg (error: 0.000 deg)';
+*STRING <XRTA Formatted Angle> = '40';
+BUTTON <Setup Reference Parameters> = Goto (L_Setup_Ref);
+*BOOL <flag_Ref> = TRUE;
+*STRING <Angle List Path and File> = 'D:\Data\Data - through 2305\Si Prism Sweep.txt';
+*STRING <Angle List Path> = 'D:\Data\Data - through 2305';
+*STRING <Angle List Filename> = 'Si Prism Sweep.txt';
+*STRING <Split RC> = '0';
+*STRING <Split Msg> = 'OK';
+*STRING <FileDlg Title> = 'Select Path with a reference sequence stored on disk:';
+*STRING <FileDlg Init Path> = 'D:\Data\InAs ATR\ref\20251214_121914';
+*STRING <FileDlg Init File> = 'Log_20241210.txt';
+*STRING <FileDlg Flags> = '4';
+*STRING <FileDlg Filter> = 'All Files (*.*)|*.*|Load the Angle list (*.txt) with this Ref. |*.txt';
+*STRING <FileDlg Default Extension> = '';
+*STRING <FileDlg RC> = '0';
+*STRING <FileDlg Title> = '';
+*STRING <FileDlg Msg> = 'OK';
+*STRING <FileDlg Path selected> = 'D:\Data\InAs ATR\ref\20251214_121914';
+*STRING <FileDlg FileSelected> = 'dummy.0';
+*STRING <FileDlg Path and File selected> = 'D:\Data\InAs ATR\ref\20251214_121914\dummy.0';
+*STRING <FileDlg Flags returned> = '4';
+*STRING <FileDlg Flags Rev Bin> = '0010';
+*STRING <FileDlg Filter Index returned> = '0';
+BUTTON <Exit> = Goto (L_Exit);
+BUTTON <Setup Sample Parameters> = Goto (L_Setup_Spl);
+*BOOL <Use Single Reference Spectrum> = FALSE;
+*BOOL <Use one Preloaded Reference> = FALSE;
+*STRING <New Reference Path Stem> = 'D:\Data\InAs ATR\ref';
+*STRING <Reference Path> = 'C:\WHA\A513_ATR2';
+*STRING <Filename Reference> = 'test.0';
+BUTTON <Back> = Goto (L_E1);
+*STRING <Experiment Path> = 'D:\XPM';
+*STRING <Experiment Filename> = 'MIR-KBR-MCT.XPM';
+*NUMERIC <Number of Scans Reference> = 512.000000000000000;
+*NUMERIC <Number of Scans Sample> = 256.000000000000000;
+STRING <Angle List Contents> = '';
+*STRING <err0File> = 'err0.txt';
+*STRING <Logfile with Path> = 'C:\Users\Public\Documents\Bruker\OPUS_8.7.10\Macro\Log\202412\Log_20241210.txt';
+*STRING <LogPath> = 'C:\A513NEUL\Log\200804';
+*STRING <Logfile> = 'Log_20241210.txt';
+*NUMERIC <Resolution> = 2.000000000000000;
+FILE <$ResultFile 1> = Spec;
+*STRING <Macro Path> = 'Z:\Mohit\Macro_by_Minou';
+*NUMERIC <Number of Angle List Lines> = 26.000000000000000;
+STRING <Message> = '';
+STRING <errCont> = '';
+STRING <LogLine> = '';
+*STRING <s Par OpenNotepad> = 'xp="YES", tp="D:\Data\Data - through 2305", tf="Si Prism Sweep.txt"';
+*STRING <s Pgm OpenNotepad> = 'C:\Users\Public\Documents\Bruker\OPUS_8.7.10\Macro\OpenNotepad.obs';
+*NUMERIC <i> = 0.000000000000000;
+*NUMERIC <j> = 1.000000000000000;
+*STRING <Line> = '14,p=106';
+*NUMERIC <pSlash> = -1.000000000000000;
+*NUMERIC <pBlank> = -1.000000000000000;
+*NUMERIC <pBlank1> = 0.000000000000000;
+*STRING <Angle1> = '14';
+*STRING <Angle2> = '14';
+*NUMERIC <nAngle1> = 14.000000000000000;
+*NUMERIC <nAngle2> = 14.000000000000000;
+*NUMERIC <Length of line> = 11.000000000000000;
+*NUMERIC <Length String Angle1> = 2.000000000000000;
+*NUMERIC <Length String Angle2> = 8.000000000000000;
+*STRING <RCSub> = '';
+*STRING <RCNotepad> = '';
+*STRING <MessageSub> = '';
+*NUMERIC <pSlash1> = 3.000000000000000;
+*STRING <Current Meas Filename> = 'InAs_ATR_Mylar_58p150_S.0';
+FILE <$ResultFile 2> = ScRf;
+*STRING <Angle String> = '14p106';
+*STRING <Current Path Ref > = 'D:\Data\InAs ATR\ref\20251214_121914';
+*STRING <Current Filename Ref> = 'Backgrounds_az20__R.0';
+*BOOL <Reference Spectra in Measurement Path> = TRUE;
+*STRING <Path and File Single Reference> = 'D:\Data\Data\Prof.Toor\Siref\List_20221116_11.09.32.txt';
+*STRING <Path Single Reference> = 'D:\Data\Data\Prof.Toor\Siref';
+*STRING <Filename Single Reference> = 'List_20221116_11.09.32.txt';
+BUTTON <Measure Single Reference Now > = Goto (L_Meas_Sgl_Ref_Now);
+*NUMERIC <yy> = 2026.000000000000000;
+*NUMERIC <mm> = 3.000000000000000;
+*NUMERIC <dd> = 4.000000000000000;
+*NUMERIC <hh> = 16.000000000000000;
+*NUMERIC <mmin> = 38.000000000000000;
+*NUMERIC <ss> = 4.000000000000000;
+*STRING <Mode> = 'Ref';
+*STRING <Current Filename> = 'Backgrounds_az20__R.1';
+*STRING <Current Path> = 'D:\Data\InAs ATR\ref\20260304_163804';
+STRING <tab> = '	';
+STRING <strCR> = '';
+STRING <strLF> = '';
+*STRING <Reference File Extension> = '0';
+FILE <$ResultFile 3> = Spec;
+FILE <$ResultFile 4> = Spec;
+*STRING <Pgm Notepad> = '';
+*STRING <Return Code Notepad> = '';
+BUTTON <Edit Angle List> = Goto (L_Edit);
+*STRING <Angle List File and Path> = 'C:\WHA\A513Test2\Test2.txt';
+FILE <$ResultFile 5> = ScRf;
+*STRING <New Filename Single Reference> = 'List_20221116_11.09.32.txt.2';
+FILE <$ResultFile 6> = Spec;
+*STRING <Destination Path> = 'D:\Data\InAs ATR\ref\20260304_163804';
+STRING <crlf> = '';
+*STRING <TO1> = 'A 513List  Measurement in Mode Ref:';
+*STRING <TO2> = 'Angle List  D:\Data\Data - through 2305\Si Prism Sweep.txt';
+*STRING <TO3> = '26 angle list entries';
+*STRING <TO4> = 'Line 1   as part of the filenames:  14p106';
+*STRING <TO5> = 'Azimuthal angle: 40° (step 2 of 3)';
+*STRING <TO6> = 'Experiment  D:\XPM\MIR-KBR-MCT.XPM';
+*STRING <TO7> = 'New reference path:  D:\Data\InAs ATR\ref\20260304_163804';
+*STRING <TO8> = 'Filename stem:  Backgrounds';
+*STRING <TO9> = ' ';
+*STRING <TO10> = ' ';
+*STRING <TO11> = '';
+*STRING <TO12> = '';
+*STRING <TO13> = '';
+*STRING <TO14> = '';
+*NUMERIC <k> = 0.000000000000000;
+BUTTON <Select and Edit Angle List> = Goto (L_Select_Angle_List);
+BUTTON <Select and Edit Azimuthal List> = Goto (L_Select_Azimuth_List);
+BUTTON <Select Measurement Path> = Goto (L_Select_Meas_Path);
+BUTTON <Select Experiment> = Goto (L_Select_Experiment);
+*STRING <Experiment Path and Filename> = 'D:\XPM\MIR-KBR-MCT.XPM';
+BUTTON <Setup Measurement Parameters> = Goto (L_Setup_Meas);
+*STRING  <Comma for Dsp> = ' ';
+*STRING  <T21> = 'Single Reference Options   use only with caution:';
+*STRING  <Title_Meas> = 'Measurement Parameters:';
+BUTTON <Direct Angle and Polarizer Settings> = Goto (L_Setup_and_Service);
+*BOOL <Use Angle1 for both arms here> = TRUE;
+BUTTON <Set Angles> = Goto (L_Set_Angles);
+*NUMERIC <Angle2c> = 60.000000000000000;
+STRING <RC ReplaceChar Cont> = '';
+BUTTON <Select New Reference Series Path Stem> = Goto (L_Select_Ref_Series_Path_Stem);
+BUTTON <Select Single Reference> = Goto (L_Select_Single_Ref);
+*STRING <New Reference Filename Stem> = 'Backgrounds';
+FILE <$ResultFile 7> = Spec;
+STRING <Mot 1> = '58';
+STRING <Mot 2> = '59';
+*STRING <cmd> = 'MOT58=0';
+*STRING <Title Init> = 'A513List.mtx:  Initializing Motors and configuration';
+BUTTON <Initialize Motors again> = Goto (L_Init_MOT);
+*BOOL <Unload Sample Spectra> = FALSE;
+*STRING <Current SFM> = 'InAs_ATR_Mylar  ';
+*STRING <Enable A121_1> = '0';
+*STRING <Enable A121_2> = '0';
+*STRING <Angle Line> = '14';
+*STRING <Angle Line dummy> = '';
+*BOOL <Reset Polarizer every time> = TRUE;
+*STRING <RC A121_1> = '0';
+*STRING <RC A121_2> = '0';
+STRING <Msg A121_1> = '';
+STRING <Msg A121_2> = '';
+STRING <NoBlanks Results filename> = 'NoBlanks.txt';
+STRING <NoBlanks Results Contents> = '';
+*STRING <RC Mot1> = '';
+*STRING <RC Mot2> = '';
+BUTTON <View Log> = Goto (L_View_Log);
+*STRING <Log Path and Filename> = 'C:\Users\Public\Documents\Bruker\OPUS_8.7.10\Macro\Log\202203\Log_20220304.txt';
+*STRING <Log Path> = 'C:\Users\Public\Documents\Bruker\OPUS_8.7.10\Macro\Log\202412';
+STRING <Title Set Angles> = 'A513List.mtx:  Setting Angles';
+STRING <Title Set Polarizer> = 'A513List.mtx:  Setting Polarizer';
+*STRING <Polarizer Configuration> = 'A121 on adr 62 found: 0,   A121 on adr 40 found: 0';
+*BOOL <Reset polarizers to 0 in each access> = TRUE;
+*STRING <Reset 1   No Reset 0> = '1';
+*STRING <Polarizer Setting> = '';
+*STRING <Polarizer Hint1> = ' ';
+*STRING <Polarizer Hint2> = ' ';
+BUTTON <Set Polarizer> = Goto (L_Set_Polarizer);
+*STRING <List Path> = 'D:\Data\InAs ATR';
+*STRING <List File> = 'List_20260304_16.38.04.txt';
+*STRING <List Line> = 'D:\Data\InAs ATR	InAs_ATR_Mylar_58p150_S.0	Spl	58p150';
+STRING <LastLog file> = 'LastLog.txt';
+STRING <LastLog Content> = '';
+*STRING <Filename string 1> = '14p106';
+*STRING <Filename string 2> = '20p150';
+*STRING <Reference Sequence from Disk Path> = 'D:\Data\InAs ATR\ref\20260222_152535';
+BUTTON <Select Reference Sequence from Disk> = Goto (L_Select_Ref_From_Disk);
+STRING <Dir_List_Ref> = '';
+*NUMERIC <n Dir List Ref entries> = 1.000000000000000;
+BOOL <OPUS3D available> = FALSE;
+*BOOL <Assemble 3D file> = FALSE;
+BOOL <Reference Error Flag> = FALSE;
+*STRING <Scan Path Mask> = 'D:\Data\InAs ATR\ref\20251214_121914\*_58p150_R.0';
+STRING <Scan Path Msg 1 No Msg 0> = '1';
+STRING <Ass3DList> = '';
+*NUMERIC <i Ass3DList> = 24.000000000000000;
+STRING <T22> = 'makes only sense for sequences with equidistant variation of only one value';
+STRING <T23> = 'i.e. one angle of incidence or or one polarizer position';
+FILE <$ResultFile 8> = Spec/Multiple;
+*STRING <Ass3D Filename> = 'Test_3D.0';
+STRING <Axis 3D> = '';
+*NUMERIC <Axis 3D Start value> = 20.000000000000000;
+*NUMERIC <Axis 3D End value> = 80.000000000000000;
+*BOOL <b A513List First Start> = FALSE;
+BUTTON <Set Arms to Load Position> = Goto (L_Set_Load_Position);
+FILE <$ResultFile 9> = Spec;
+*BOOL <A513 with motors for angles> = TRUE;
+
+PROGRAM SECTION
+
+REM A513List.mtx
+REM
+REM Vs. 2.06 4.03.2014
+REM
+REM Dipl.-Phys. W. Hartmann, Bruker Optik GmbH, Leipzig, Germany
+REM
+REM
+REM Last changes:
+REM
+REM 4.3.2014 WHA Vs. 2.6
+REM usability for units without motors for angular setup added, causing messages to setup angles manually by the user
+REM
+REM 22.12.2009 WHA Vs. 2.4
+REM Blanks suppression in Angle list line set before any split o the line
+REM
+REM 06.04.08 WHA   Vs 2.0
+REM Load of reference sequences and their angle list copies added.
+REM Assemble 3D files function added for sequences of spectra generated here, requires user knowledge what can be assembled with sense
+REM
+REM  20080331 WHA
+REM  polarizer submacro A121_in_A513List.mtx , submacro NoBlanks.mtx to delete blanks and tabs
+REM  Log extended
+REM
+REM  20071212 WHA
+REM  Initialization by the macro instead of power up init.
+REM
+REM  20050615 WHA
+REM  NSS input field
+REM
+<Macro Path> = GetMacroPath ();
+<OPUS3D available> = CheckAccess ('3D');
+<Axis 3D> = GetEnumList (QAB);
+REM -\\------------
+If (<b A513List First Start>, .EQ., TRUE);
+<b A513List First Start> = FALSE;
+<Measurement Path> = '<Macro Path>\Meas';
+<New Reference Path Stem> = '<Macro Path>\Ref';
+<Reference Sequence from Disk Path> = '<Macro Path>\Ref';
+<Angle List Path and File> = '<Macro Path>\Test1.txt';
+<Path Single Reference> = '<Macro Path>\Ref1';
+Endif ();
+REM -//------------
+StaticMessage (SHOW, {'<Title Init>'});
+REM
+CallMacro ('<Macro Path>\FindA121.MTX', {'<A121 Adress 1>'}, {'<Enable A121_1>'});
+CallMacro ('<Macro Path>\FindA121.MTX', {'<A121 Adress 2>'}, {'<Enable A121_2>'});
+REM
+REM reset positions:
+REM
+<cmd> = 'MOT<Mot 1>=0';
+<RCSub> = SendCommand (0, {UNI='<cmd>'});
+<cmd> = 'MOT<Mot 2>=0';
+<RCSub> = SendCommand (0, {UNI='<cmd>'});
+StaticMessage (HIDE, {});
+<Polarizer Configuration> = 'A121 on adr <A121 Adress 1> found: <Enable A121_1>,   A121 on adr <A121 Adress 2> found: <Enable A121_2>';
+<LogLine> = 'started, <Polarizer Configuration>.';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+REM
+Label (L_E1);
+UserDialog ('<Title0>', NODEFAULTBUTTONS, EDIT:'<Sample name>', EDIT:'<Sample form>', EDIT:'<Operator name>', EDIT:'<Sample Filename Stem>', EDIT:'<Measurement Path>', BUTTON:'<Select Measurement Path>'+'<Setup Measurement Parameters>', BUTTON:'<Setup Reference Parameters>'+'<Setup Sample Parameters>', EDIT:'<Angle List Path and File>', BUTTON:'<Direct Angle and Polarizer Settings>'+'<Select and Edit Angle List>', BUTTON:'<Select and Edit Azimuthal List>'+'<Setup XRTA Parameters>', CHECKBOX:'<Enable XRTA Rotation>', BUTTON:'<Select Reference Sequence from Disk>'+'<View Log>', BUTTON:'<== Start Reference Measurements ==>'+'<== Start Sample Measurements ==>', BUTTON:'<Exit>');
+Goto (L_E1);
+Label (L_Setup_Meas);
+UserDialog ('<Title_Meas>', NODEFAULTBUTTONS, EDIT:'<Experiment Path and Filename>', BUTTON:'<Select Experiment>', BLANK, EDIT:'<Resolution>', BLANK, CHECKBOX:'<Unload Sample Spectra>', BLANK, BLANK, CHECKBOX:'<A513 with motors for angles>', BLANK, BLANK, BLANK, BLANK, BUTTON:'<Back>');
+Goto (L_E1);
+Label (L_Setup_Ref);
+UserDialog ('Setup Reference Parameters:', NODEFAULTBUTTONS, EDIT:'<Number of Scans Reference>', TEXT:'<T21>', CHECKBOX:'<Use Single Reference Spectrum>', CHECKBOX:'<Use one Preloaded Reference>', EDIT:'<Path Single Reference>', EDIT:'<Filename Single Reference>', BUTTON:'<Select Single Reference>'+'<Measure Single Reference Now >', BLANK, EDIT:'<New Reference Filename Stem>', EDIT:'<New Reference Path Stem>', BUTTON:'<Select New Reference Series Path Stem>', BLANK, BUTTON:'<Back>', BLANK);
+Goto (L_E1);
+Label (L_Setup_Spl);
+REM
+REM -\\------------
+If (<OPUS3D available>, .EQ., TRUE);
+UserDialog ('Setup Sample Parameters:', NODEFAULTBUTTONS, EDIT:'<Number of Scans Sample>', BLANK, CHECKBOX:'<Assemble 3D file>', TEXT:'<T22>', TEXT:'<T23>', COMBOBOX:'<Axis 3D>', EDIT:'<Axis 3D Start value>', EDIT:'<Axis 3D End value>', BLANK, BLANK, BLANK, BLANK, BUTTON:'<Back>', BLANK);
+Else ();
+REM -==------------
+<Assemble 3D file> = FALSE;
+UserDialog ('Setup Sample Parameters:', NODEFAULTBUTTONS, EDIT:'<Number of Scans Sample>', BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BUTTON:'<Back>', BLANK);
+Endif ();
+REM -//------------
+REM
+Goto (L_E1);
+REM ----------------------------------------------------------------------
+Label (L_Setup_XRTA);
+REM XRTA setup dialog: enables stage control and configures file/script paths.
+UserDialog ('XRTA Rotation Stage Setup:', NODEFAULTBUTTONS,CHECKBOX:'<Enable XRTA Rotation>',EDIT:'<Azimuthal Angles Path and File>',BUTTON:'<Select and Edit Azimuthal List>',EDIT:'<Current Azimuthal Angle>',BUTTON:'<Run XRTA Rotation Now>',EDIT:'<XRTA Command Path>',EDIT:'<XRTA Python Script>',EDIT:'<XRTA Settling Time>',BLANK, BLANK, BLANK, BLANK,BLANK, BUTTON:'<Back>');
+Goto (L_E1);
+REM ----------------------------------------------------------------------
+Label (L_Init_MOT);
+REM
+REM reset positions:
+StaticMessage (HIDE, {});
+StaticMessage (SHOW, {'<Title Init>'});
+REM
+REM
+CallMacro ('<Macro Path>\FindA121.MTX', {'<A121 Adress 1>'}, {'<Enable A121_1>'});
+CallMacro ('<Macro Path>\FindA121.MTX', {'<A121 Adress 2>'}, {'<Enable A121_2>'});
+REM
+<cmd> = 'MOT<Mot 1>=0';
+<RCSub> = SendCommand (0, {UNI='<cmd>'});
+<cmd> = 'MOT<Mot 2>=0';
+<RCSub> = SendCommand (0, {UNI='<cmd>'});
+StaticMessage (HIDE, {});
+REM
+Goto (L_Setup_and_Service);
+REM
+REM ----------------------------------------------------------------------
+REM
+Label (L_Meas_Sgl_Ref_Now);
+REM
+MeasureReference (0, {EXP='<Experiment Filename>', XPP='<Experiment Path>', CNM='<Operator name>', NSR=<Number of Scans Reference>, RES=<Resolution>, SFM='<Sample form>', SNM='<Sample name>'});
+REM
+REM -\\------------
+If (MACROERROR, .EQ., TRUE);
+TextToFile ('<Macro Path>', '<err0File>', 'MACROERROR', REPLACE_TEXT);
+<errCont> = ReadTextFile ('<Macro Path>\<err0File>');
+<Message> = '<errCont>[0]';
+<LogLine> = 'MacroError in MeasureReference, message: <Message>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('<LogLine>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_Setup_Ref);
+Endif ();
+REM -//------------
+REM
+<$ResultFile 5> = SaveReference (, {EXP='<Experiment Filename>', XPP='<Experiment Path>', CNM='<Operator name>', NAM='<Filename Single Reference>', PTH='<Path Single Reference>', SFM='<Sample form>', SNM='<Sample name>'});
+REM -\\------------
+If (MACROERROR, .EQ., TRUE);
+TextToFile ('<Macro Path>', '<err0File>', 'MACROERROR', REPLACE_TEXT);
+<errCont> = ReadTextFile ('<Macro Path>\<err0File>');
+<Message> = '<errCont>[0]';
+<LogLine> = 'Error for Single Reference Measurement,   <Path Single Reference>\<Filename Single Reference>:  Access error,  <Message>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('<LogLine>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_Setup_Ref);
+Endif ();
+REM -//------------
+<New Filename Single Reference> = GetParameter ([<$ResultFile 5>:ScRf], NAM);
+Message ('Reference spectrum measured: <New Filename Single Reference>', ON_SCREEN, NO_TIMEOUT);
+Unload ([<$ResultFile 5>:ScRf], {});
+Goto (L_Setup_Ref);
+REM
+REM ----------------------------------------------------------------------
+REM
+Label (L_Edit);
+<Angle List File and Path> = '<Angle List Path>\<Angle List Filename>';
+<s Par OpenNotepad> = 'tp="<Angle List Path>",  tf="<Angle List Filename>",  xp="YES"';
+<s Pgm OpenNotepad> = '<Macro Path>\OpenNotepad.obs';
+<RCNotepad> = VBScript (0, {VBS=<s Pgm OpenNotepad>, VBP='<s Par OpenNotepad>', VBW=1, VBH=1});
+Goto (L_E1);
+REM
+REM ----------------------------------------------------------------------
+REM
+Label (L_Select_Meas_Path);
+REM
+<FileDlg Title> = 'Select Measurement Path for Series:';
+<FileDlg Init Path> = '<Measurement Path>';
+REM
+REM      4 hex, no "write protected"-Checkbox:
+<FileDlg Flags> = '4';
+REM
+<FileDlg Filter> = 'All Files (*.*)|*.*';
+<FileDlg Default Extension> = '';
+REM
+CallMacro ('<Macro Path>\FileDlg1.mtx', {'<FileDlg Title>', '<FileDlg Init Path>', '<FileDlg Default Extension>', 'dummy.0', '<FileDlg Flags>', '<FileDlg Filter>'}, {'<FileDlg RC>', '<FileDlg Msg>', '<FileDlg Path selected>', '<FileDlg FileSelected>', '<FileDlg Path and File selected>', '<FileDlg Flags returned>', '<FileDlg Flags Rev Bin>', '<FileDlg Filter Index returned>'});
+REM
+REM -\\------------
+If ('<FileDlg RC>', .EQ., '0');
+REM
+<Measurement Path> = '<FileDlg Path selected>';
+<k> = <FileDlg Filter Index returned>;
+REM
+Else ();
+Message ('            Attention:           <strLF><strLF>The file dialog for the series measurement path was aborted, <strLF>the previous value<strLF><strLF><Measurement Path> <strLF><strLF>is restored.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+Goto (L_E1);
+REM
+REM ----------------------------------------------------------------------
+REM
+Label (L_Setup_and_Service);
+REM
+<Polarizer Hint1> = ' ';
+REM
+REM -\\------------
+If ('<Enable A121_1>', .EQ., '1');
+<Polarizer Hint1> = 'p=45 polarizer angle   ps=180 polarizer in steps   for A121 at MOT adr <A121 Adress 1>';
+Endif ();
+REM -//------------
+REM
+<Polarizer Hint2> = ' ';
+REM
+REM -\\------------
+If ('<Enable A121_2>', .EQ., '1');
+<Polarizer Hint2> = 'a=45 analyzer angle    as=180 analyzer in steps   for A121 at MOT adr <A121 Adress 2>';
+Endif ();
+REM -//------------
+REM
+UserDialog ('Direct Angle and Polarizer Setup:', NODEFAULTBUTTONS, EDIT:'<Angle1>', CHECKBOX:'<Use Angle1 for both arms here>', EDIT:'<Angle2>', BUTTON:'<Set Angles>', BUTTON:'<Set Arms to Load Position>'+'<Initialize Motors again>', TEXT:'<Polarizer Configuration>', CHECKBOX:'<Reset polarizers to 0 in each access>', EDIT:'<Polarizer Setting>', TEXT:'<Polarizer Hint1>', TEXT:'<Polarizer Hint2>', BUTTON:'<Set Polarizer>', BLANK, BLANK, BUTTON:'<Back>');
+Goto (L_E1);
+REM
+REM ----------------------------------------------------------------------
+Label (L_Set_Load_Position);
+REM
+If (<A513 with motors for angles>, .EQ., TRUE);
+<RC Mot1> = SendCommand (0, {UNI='MOT58=0'});
+<RC Mot2> = SendCommand (0, {UNI='MOT59=8533'});
+StaticMessage (SHOW, {'Accessory set to sample load position.', '', 'Caution:', 'Initialize before continuation of measurements !'});
+Else ();
+Message ('This command cannot be executed on this unit.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+Goto (L_Setup_and_Service);
+REM ----------------------------------------------------------------------
+REM
+Label (L_Set_Angles);
+StaticMessage (SHOW, {'<Title Set Angles>'});
+REM -\\------------
+If (<Use Angle1 for both arms here>, .EQ., TRUE);
+<Angle2c> = '<Angle1>';
+Else ();
+REM -==------------
+<Angle2c> = '<Angle2>';
+Endif ();
+REM -//------------
+REM
+REM -\\------------
+If (<A513 with motors for angles>, .EQ., TRUE);
+CallMacro ('<Macro Path>\A513sub.MTX', {'<Angle1>', '<Angle2c>'}, {'<RCSub>', '<MessageSub>'});
+Else ();
+REM -==------------
+CallMacro ('<Macro Path>\A513subwA.MTX', {'<Angle1>', '<Angle2c>'}, {'<RCSub>', '<MessageSub>'});
+Endif ();
+REM -//------------
+REM
+REM -\\------------
+If ('<RCSub>', .EQ., '0');
+Else ();
+REM -==------------
+Message ('<MessageSub>', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+REM
+StaticMessage (HIDE, {});
+Goto (L_Setup_and_Service);
+REM
+REM ----------------------------------------------------------------------
+REM
+Label (L_Set_Polarizer);
+StaticMessage (SHOW, {'<Title Set Polarizer>'});
+REM
+REM -\\------------
+If (<Reset polarizers to 0 in each access>, .EQ., TRUE);
+<Reset 1   No Reset 0> = '1';
+Else ();
+REM -==------------
+<Reset 1   No Reset 0> = '0';
+Endif ();
+REM -//------------
+REM
+CallMacro ('<Macro Path>\A121_in_A513List.MTX', {'<Polarizer Setting>', '<A121 Adress 1>', '<A121 Adress 2>', '<Enable A121_1>', '<Enable A121_2>', '<Reset 1   No Reset 0>'}, {'<RC A121_1>', '<RC A121_2>', '<Msg A121_1>', '<Msg A121_2>', '<Angle1>', '<Filename string 1>'});
+REM
+StaticMessage (HIDE, {});
+Goto (L_Setup_and_Service);
+REM
+REM ----------------------------------------------------------------------
+REM
+Label (L_Select_Single_Ref);
+CallMacro ('<Macro Path>\SplitPathFile2.MTX', {'<Path and File Single Reference>'}, {'<Split RC>', '<Angle List Path>', '<Angle List Filename>', '<Split Msg>'});
+REM
+REM -\\------------
+If ('<Split RC>', .EQ., '0');
+Else ();
+Message ('Error in input field "Path and File Single Reference",<strLF><Split Msg>, <strLF>the previous values <strLF><strLF><Path and File Single Reference> <strLF><strLF>are restored.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+REM
+<FileDlg Title> = 'Select Path and file for Single Reference:';
+<FileDlg Init Path> = '<Path Single Reference>';
+REM
+REM      4 hex, no "write protected"-Checkbox:
+REM + 3000 hex, ask, if file not yet existing:
+<FileDlg Flags> = '12292';
+REM
+<FileDlg Filter> = 'All Files (*.*)|*.*';
+<FileDlg Default Extension> = '';
+REM
+CallMacro ('<Macro Path>\FileDlg1.mtx', {'<FileDlg Title>', '<FileDlg Init Path>', '<FileDlg Default Extension>', '<Filename Single Reference>', '<FileDlg Flags>', '<FileDlg Filter>'}, {'<FileDlg RC>', '<FileDlg Msg>', '<FileDlg Path selected>', '<FileDlg FileSelected>', '<FileDlg Path and File selected>', '<FileDlg Flags returned>', '<FileDlg Flags Rev Bin>', '<FileDlg Filter Index returned>'});
+REM
+REM -\\------------
+If ('<FileDlg RC>', .EQ., '0');
+REM
+<Path and File Single Reference> = '<FileDlg Path and File selected>';
+<Path Single Reference> = '<FileDlg Path selected>';
+<Filename Single Reference> = '<FileDlg FileSelected>';
+<k> = <FileDlg Filter Index returned>;
+REM
+Else ();
+Message ('            Attention:           <strLF><strLF>The file dialog for the angle list was aborted, <strLF>the previous values<strLF><strLF><Path and File Single Reference> <strLF><strLF>are restored.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+Goto (L_Setup_Ref);
+REM
+REM ----------------------------------------------------------------------
+REM
+Label (L_Select_Ref_Series_Path_Stem);
+REM
+<FileDlg Title> = 'Select New Reference Path Stem for Series:';
+<FileDlg Init Path> = '<New Reference Path Stem>';
+REM
+REM      4 hex, no "write protected"-Checkbox:
+<FileDlg Flags> = '4';
+REM
+<FileDlg Filter> = 'All Files (*.*)|*.*|Load this Angle List text file (*.txt)|*.txt|';
+<FileDlg Default Extension> = '';
+REM
+CallMacro ('<Macro Path>\FileDlg1.mtx', {'<FileDlg Title>', '<FileDlg Init Path>', '<FileDlg Default Extension>', 'dummy.0', '<FileDlg Flags>', '<FileDlg Filter>'}, {'<FileDlg RC>', '<FileDlg Msg>', '<FileDlg Path selected>', '<FileDlg FileSelected>', '<FileDlg Path and File selected>', '<FileDlg Flags returned>', '<FileDlg Flags Rev Bin>', '<FileDlg Filter Index returned>'});
+REM
+REM -\\------------
+If ('<FileDlg RC>', .EQ., '0');
+REM
+<New Reference Path Stem> = '<FileDlg Path selected>';
+<k> = <FileDlg Filter Index returned>;
+REM
+Else ();
+Message ('            Attention:           <strLF><strLF>The file dialog for the new reference series path was aborted, <strLF>the previous value<strLF><strLF><New Reference Path Stem> <strLF><strLF>is restored.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+Goto (L_Setup_Ref);
+REM
+REM ----------------------------------------------------------------------
+Label (L_Select_Ref_From_Disk);
+REM
+<FileDlg Title> = 'Select Path with a reference sequence stored on disk:';
+<FileDlg Init Path> = '<Reference Sequence from Disk Path>';
+REM
+REM      4 hex, no "write protected"-Checkbox:
+<FileDlg Flags> = '4';
+REM
+<FileDlg Filter> = 'All Files (*.*)|*.*|Load the Angle list (*.txt) with this Ref. |*.txt';
+<FileDlg Default Extension> = '';
+REM
+CallMacro ('<Macro Path>\FileDlg1.mtx', {'<FileDlg Title>', '<FileDlg Init Path>', '<FileDlg Default Extension>', 'dummy.0', '<FileDlg Flags>', '<FileDlg Filter>'}, {'<FileDlg RC>', '<FileDlg Msg>', '<FileDlg Path selected>', '<FileDlg FileSelected>', '<FileDlg Path and File selected>', '<FileDlg Flags returned>', '<FileDlg Flags Rev Bin>', '<FileDlg Filter Index returned>'});
+REM
+REM -\\------------
+If ('<FileDlg RC>', .EQ., '0');
+REM
+<Reference Sequence from Disk Path> = '<FileDlg Path selected>';
+<k> = <FileDlg Filter Index returned>;
+REM
+REM if in addition load of the angle list copy from this reference is selected:
+REM
+REM -----\\------------
+If (<k>, .EQ., 1);
+<Angle List Path and File> = '<FileDlg Path and File selected>';
+<Angle List Path> = '<FileDlg Path selected>';
+<Angle List Filename> = '<FileDlg FileSelected>';
+Endif ();
+REM -----//------------
+REM
+Else ();
+Message ('            Attention:           <strLF><strLF>The file dialog for the  Reference Sequence from Disk Path  was aborted, <strLF>the previous value<strLF><strLF><Reference Sequence from Disk Path> <strLF><strLF>is restored.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+Goto (L_E1);
+REM
+Goto (L_E1);
+REM ----------------------------------------------------------------------
+REM
+Label (L_View_Log);
+REM
+REM  Offer last log used in a file dialog:
+REM
+<LastLog Content> = ReadTextFile ('<Macro Path>\<LastLog file>');
+<Logfile with Path> = '<LastLog Content>[0]';
+CallMacro ('<Macro Path>\SplitPathFile2.MTX', {'<Logfile with Path>'}, {'<Split RC>', '<Log Path>', '<Logfile>', '<Split Msg>'});
+REM
+REM -\\------------
+If ('<Split RC>', .EQ., '0');
+Else ();
+Message ('Error in splitting path and file from local folder input file LastLog.txt,<strLF><Split Msg>, <strLF>the previous values <strLF><strLF><LogPath>\<Logfile> <strLF><strLF>are restored.', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+REM -//------------
+REM
+<FileDlg Title> = 'Select Log path and filename:';
+<FileDlg Init Path> = '<Log Path>';
+<FileDlg Init File> = '<Logfile>';
+REM
+REM 4 hex, no "read only"-Checkbox:
+REM File must exist, if file not found, a message is generated:
+<FileDlg Flags> = '4100';
+REM
+<FileDlg Filter> = 'Text files (*.txt)|*.txt|All Files (*.*)|*.*';
+REM
+REM (Macro call for FileDlg1.exe:)
+CallMacro ('<Macro Path>\FileDlg1.mtx', {'<FileDlg Title>', '<FileDlg Init Path>', '', '<FileDlg Init File>', '<FileDlg Flags>', '<FileDlg Filter>'}, {'<FileDlg RC>', '<FileDlg Msg>', '<FileDlg Path selected>', '<FileDlg FileSelected>', '<FileDlg Path and File selected>', '<FileDlg Flags returned>', '<FileDlg Flags Rev Bin>', '<FileDlg Filter Index returned>'});
+REM
+REM -\\------------
+If ('<FileDlg RC>', .EQ., '0');
+REM
+<Log Path and Filename> = '<FileDlg Path and File selected>';
+<Log Path> = '<FileDlg Path selected>';
+<Logfile> = '<FileDlg FileSelected>';
+<k> = <FileDlg Filter Index returned>;
+REM
+REM -==------------
+Else ();
+Message ('            Caution:           <strLF><strLF>The file dialog for the logfile was aborted, <strLF>the previous selection was restored: <strLF><strLF><Log Path and Filename><strLF><strLF>', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+REM
+<s Par OpenNotepad> = 'xp="YES", tp="<Log Path>", tf="<Logfile>"';
+<s Pgm OpenNotepad> = '<Macro Path>\OpenNotepad.obs';
+<Return Code Notepad> = VBScript (0, {VBS=<s Pgm OpenNotepad>, VBP='<s Par OpenNotepad>', VBW=1, VBH=1});
+REM
+REM -\\------------
+If (MACROERROR, .EQ., TRUE);
+TextToFile ('<Macro Path>', '<err0File>', 'MACROERROR', REPLACE_TEXT);
+<errCont> = ReadTextFile ('<Macro Path>\<err0File>');
+<Message> = '<errCont>[0]';
+<LogLine> = 'Error in calling Notepad.exe using the VBscript OpenNotepad.obs, <Message>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('<LogLine>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+REM -//------------
+REM
+Goto (L_E1);
+REM
+REM ----------------------------------------------------------------------
+REM
+Label (L_Select_Experiment);
+CallMacro ('<Macro Path>\SplitPathFile2.MTX', {'<Experiment Path and Filename>'}, {'<Split RC>', '<Experiment Path>', '<Experiment Filename>', '<Split Msg>'});
+REM
+REM -\\------------
+If ('<Split RC>', .EQ., '0');
+Else ();
+Message ('Error in input field "Angle List Path and File",<strLF><Split Msg>, <strLF>the previous values <strLF><strLF><Experiment Path and Filename> <strLF><strLF>are restored.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+REM
+<FileDlg Title> = 'Select Experiment File and Path:';
+<FileDlg Init Path> = '<Experiment Path>';
+REM
+REM      4 hex, no "write protected"-Checkbox:
+REM + 1000 hex, error warning, if file not existing:
+<FileDlg Flags> = '4100';
+REM
+<FileDlg Filter> = 'Experiment Files (*.xpm)|*.xpm|All Files (*.*)|*.*';
+<FileDlg Default Extension> = 'xpm';
+REM
+CallMacro ('<Macro Path>\FileDlg1.mtx', {'<FileDlg Title>', '<FileDlg Init Path>', '<FileDlg Default Extension>', '<Experiment Filename>', '<FileDlg Flags>', '<FileDlg Filter>'}, {'<FileDlg RC>', '<FileDlg Msg>', '<FileDlg Path selected>', '<FileDlg FileSelected>', '<FileDlg Path and File selected>', '<FileDlg Flags returned>', '<FileDlg Flags Rev Bin>', '<FileDlg Filter Index returned>'});
+REM
+REM -\\------------
+If ('<FileDlg RC>', .EQ., '0');
+REM
+<Experiment Path and Filename> = '<FileDlg Path and File selected>';
+<Experiment Path> = '<FileDlg Path selected>';
+<Experiment Filename> = '<FileDlg FileSelected>';
+<k> = <FileDlg Filter Index returned>;
+REM
+Else ();
+Message ('            Attention:           <strLF><strLF>The file dialog for the angle list was aborted, <strLF>the previous values<strLF><strLF><Experiment Path and Filename> <strLF><strLF>are restored.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+Goto (L_Setup_Meas);
+REM
+REM ----------------------------------------------------------------------
+REM
+Label (L_Select_Angle_List);
+REM
+CallMacro ('<Macro Path>\SplitPathFile2.MTX', {'<Angle List Path and File>'}, {'<Split RC>', '<Angle List Path>', '<Angle List Filename>', '<Split Msg>'});
+REM
+REM -\\------------
+If ('<Split RC>', .EQ., '0');
+Else ();
+Message ('Error in input field "Angle List Path and File",<strLF><Split Msg>, <strLF>the previous values <strLF><strLF><Angle List Path and File> <strLF><strLF>are restored.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+REM
+<FileDlg Title> = 'Select Angle List:';
+<FileDlg Init Path> = '<Angle List Path>';
+REM
+REM      4 hex, no "write protected"-Checkbox:
+REM + 3000 hex, ask, if file not yet existing:
+<FileDlg Flags> = '12292';
+REM
+<FileDlg Filter> = 'Textfiles (*.txt)|*.txt|All Files (*.*)|*.*';
+<FileDlg Default Extension> = 'txt';
+REM
+CallMacro ('<Macro Path>\FileDlg1.mtx', {'<FileDlg Title>', '<FileDlg Init Path>', '<FileDlg Default Extension>', '<Angle List Filename>', '<FileDlg Flags>', '<FileDlg Filter>'}, {'<FileDlg RC>', '<FileDlg Msg>', '<FileDlg Path selected>', '<FileDlg FileSelected>', '<FileDlg Path and File selected>', '<FileDlg Flags returned>', '<FileDlg Flags Rev Bin>', '<FileDlg Filter Index returned>'});
+REM
+REM -\\------------
+If ('<FileDlg RC>', .EQ., '0');
+REM
+<Angle List Path and File> = '<FileDlg Path and File selected>';
+<Angle List Path> = '<FileDlg Path selected>';
+<Angle List Filename> = '<FileDlg FileSelected>';
+<k> = <FileDlg Filter Index returned>;
+REM
+Else ();
+Message ('            Attention:           <strLF><strLF>The file dialog for the angle list was aborted, <strLF>the previous values<strLF><strLF><Angle List Path and File> <strLF><strLF>are restored.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+REM
+REM  Open angle list in NOTEPAD.exe:
+REM
+<s Par OpenNotepad> = 'xp="YES", tp="<Angle List Path>", tf="<Angle List Filename>"';
+<s Pgm OpenNotepad> = '<Macro Path>\OpenNotepad.obs';
+<Return Code Notepad> = VBScript (0, {VBS=<s Pgm OpenNotepad>, VBP='<s Par OpenNotepad>', VBW=1, VBH=1});
+REM
+REM -\\------------
+If (MACROERROR, .EQ., TRUE);
+TextToFile ('<Macro Path>', '<err0File>', 'MACROERROR', REPLACE_TEXT);
+<errCont> = ReadTextFile ('<Macro Path>\<err0File>');
+<Message> = '<errCont>[0]';
+<LogLine> = 'Error in calling Notepad.exe using the VBscript OpenNotepad.obs, <Message>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('<LogLine>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+REM -//------------
+REM
+Goto (L_E1);
+REM ----------------------------------------------------------------------
+REM
+Label (L_Select_Azimuth_List);
+CallMacro ('<Macro Path>\SplitPathFile2.MTX', {'<Azimuthal Angles Path and File>'}, {'<Split RC>', '<Azimuthal Angles Path>', '<Azimuthal Angles Filename>', '<Split Msg>'});
+REM
+REM -\\------------
+If ('<Split RC>', .EQ., '0');
+Else ();
+Message ('Error in input field "Azimuthal Angles Path and File",<strLF><Split Msg>, <strLF>the previous values <strLF><strLF><Azimuthal Angles Path and File> <strLF><strLF>are restored.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+REM
+<FileDlg Title> = 'Select Azimuthal Angle List:';
+<FileDlg Init Path> = '<Azimuthal Angles Path>';
+REM
+REM      4 hex, no "write protected"-Checkbox:
+REM + 3000 hex, ask, if file not yet existing:
+<FileDlg Flags> = '12292';
+REM
+<FileDlg Filter> = 'Textfiles (*.txt)|*.txt|All Files (*.*)|*.*';
+<FileDlg Default Extension> = 'txt';
+REM
+CallMacro ('<Macro Path>\FileDlg1.mtx', {'<FileDlg Title>', '<FileDlg Init Path>', '<FileDlg Default Extension>', '<Azimuthal Angles Filename>', '<FileDlg Flags>', '<FileDlg Filter>'}, {'<FileDlg RC>', '<FileDlg Msg>', '<FileDlg Path selected>', '<FileDlg FileSelected>', '<FileDlg Path and File selected>', '<FileDlg Flags returned>', '<FileDlg Flags Rev Bin>', '<FileDlg Filter Index returned>'});
+REM
+REM -\\------------
+If ('<FileDlg RC>', .EQ., '0');
+REM
+<Azimuthal Angles Path and File> = '<FileDlg Path and File selected>';
+<Azimuthal Angles Path> = '<FileDlg Path selected>';
+<Azimuthal Angles Filename> = '<FileDlg FileSelected>';
+<Azimuthal Angles File> = '<Azimuthal Angles Path and File>';
+<k> = <FileDlg Filter Index returned>;
+REM
+Else ();
+Message ('            Attention:           <strLF><strLF>The file dialog for the azimuthal angle list was aborted, <strLF>the previous values<strLF><strLF><Azimuthal Angles Path and File> <strLF><strLF>are restored.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+REM
+REM  Open azimuthal list in NOTEPAD.exe:
+REM
+<s Par OpenNotepad> = 'xp="YES", tp="<Azimuthal Angles Path>", tf="<Azimuthal Angles Filename>"';
+<s Pgm OpenNotepad> = '<Macro Path>\OpenNotepad.obs';
+<Return Code Notepad> = VBScript (0, {VBS=<s Pgm OpenNotepad>, VBP='<s Par OpenNotepad>', VBW=1, VBH=1});
+REM
+REM -\\------------
+If (MACROERROR, .EQ., TRUE);
+TextToFile ('<Macro Path>', '<err0File>', 'MACROERROR', REPLACE_TEXT);
+<errCont> = ReadTextFile ('<Macro Path>\<err0File>');
+<Message> = '<errCont>[0]';
+<LogLine> = 'Error in calling Notepad.exe for Azimuthal list using OpenNotepad.obs, <Message>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('<LogLine>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+REM -//------------
+REM
+Goto (L_E1);
+REM ----------------------------------------------------------------------
+REM
+Label (L_Run_XRTA_Now);
+CallMacro ('', {}, {});
+If ('<Split RC>', .NE., '0');
+Message ('Invalid azimuthal path/file: <Azimuthal Angles Path and File>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+CallMacro ('<Macro Path>\XRTA_Rotation.mtx', {'<Current Azimuthal Angle>', '<XRTA Command Path>', '<XRTA Python Script>'}, {'<XRTA Return Code>', '<XRTA Message>', '<XRTA Formatted Angle>'});
+If ('<XRTA Return Code>', .NE., '0');
+Message ('XRTA error (code <XRTA Return Code>): <XRTA Message>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+Timer (WAITTIME, <XRTA Settling Time>);
+Message ('XRTA moved to <Current Azimuthal Angle> degrees.', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+REM -//------------
+Timer (WAITTIME, <XRTA Settling Time>);
+Message ('XRTA moved to azimuthal angle <Current Azimuthal Angle>°.', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+REM
+REM ----------------------------------------------------------------------
+REM
+REM  Setup loop to reference:
+Label (L_Meas_Ref);
+<flag_Ref> = TRUE;
+<Mode> = 'Ref';
+Goto (L_Meas);
+REM
+REM ----------------------------------------------------------------------
+REM
+REM  Setup loop to sample meas.:
+Label (L_Meas_Spl);
+<flag_Ref> = FALSE;
+<Mode> = 'Spl';
+REM
+<Ass3DList> = '';
+<i Ass3DList> = 0;
+Goto (L_Meas);
+REM
+REM ----------------------------------------------------------------------
+REM
+REM  Perform Measurement(s):
+REM
+<Reference Error Flag> = FALSE;
+REM
+Label (L_Meas);
+CallMacro ('<Macro Path>\SplitPathFile2.MTX', {'<Angle List Path and File>'}, {'<Split RC>', '<Angle List Path>', '<Angle List Filename>', '<Split Msg>'});
+REM -\\------------
+If ('<Split RC>', .EQ., '0');
+Else ();
+Message ('Error in splitting path and file in the input field "Angle List Path and File",<strLF><Split Msg>, <strLF>the previous values <strLF><strLF><Angle List Path and File> <strLF><strLF>are restored.', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+CallMacro ('<Macro Path>\SplitPathFile2.MTX', {'<Azimuthal Angles Path and File>'}, {'<Split RC>', '<Azimuthal Angles Path>', '<Azimuthal Angles Filename>', '<Split Msg>'});
+REM -\\------------
+If ('<Split RC>', .EQ., '0');
+<Azimuthal Angles File> = '<Azimuthal Angles Path and File>';
+Else ();
+<LogLine> = 'XRTA error: Invalid azimuthal list path/file: <Azimuthal Angles Path and File>  (<Split Msg>)';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('<LogLine>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+REM -//------------
+REM Load azimuthal angles if enabled
+REM -\\------------
+If (<Enable XRTA Rotation>, .EQ., TRUE);
+<Azimuthal Angles Content> = ReadTextFile ('<Azimuthal Angles Path>\<Azimuthal Angles Filename>');
+REM -\\------------
+If (MACROERROR, .EQ., TRUE);
+<LogLine> = 'XRTA error: Could not read azimuthal angles file: <Azimuthal Angles Path and File>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('<LogLine>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Else ();
+<Number of Azimuthal Angles> = GetArrayCount (<Azimuthal Angles Content>);
+<LogLine> = 'XRTA enabled: <[,0]Number of Azimuthal Angles> azimuthal angles loaded from <Azimuthal Angles Path and File>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Endif ();
+REM -//------------
+Else ();
+<Number of Azimuthal Angles> = 1;
+<Azimuthal Angles Content> = '0';
+Endif ();
+REM -//------------
+REM Set new list of files in destination path now:
+GetTime (<yy>, <mm>, <dd>, <hh>, <mmin>, <ss>);
+<List Path> = '<Measurement Path>';
+<List File> = 'List_<[4,0]yy><[2,0]mm><[2,0]dd>_<[2,0]hh>.<[2,0]mmin>.<[2,0]ss>.txt';
+REM Validate azimuthal angles
+REM -\\------------
+If (<Enable XRTA Rotation>, .EQ., TRUE);
+<i> = 0;
+Label (L_Validate_Angles);
+<j> = <i> + 1;
+REM -\\------------
+If (<j>, .GT., <Number of Azimuthal Angles>);
+Goto (L_Validate_Angles_x);
+Endif ();
+REM -//------------
+<Current Azimuthal Angle> = '<Azimuthal Angles Content>[<i>]';
+<nAngle1> = <Current Azimuthal Angle>;
+REM Check if conversion to numeric succeeded and value is in range
+REM -\\------------
+If (<nAngle1>, .LT., 0);
+<LogLine> = 'Invalid azimuthal angle at line <j>: "<Current Azimuthal Angle>" (must be 0-360)';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('<LogLine>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+REM -//------------
+REM -\\------------
+If (<nAngle1>, .GT., 360);
+<LogLine> = 'Invalid azimuthal angle at line <j>: "<Current Azimuthal Angle>" (must be 0-360)';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('<LogLine>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+REM -//------------
+<i> = <i> + 1;
+Goto (L_Validate_Angles);
+Label (L_Validate_Angles_x);
+Endif ();
+REM -//------------
+REM XRTA integration: outer azimuth loop wraps the original angle-list loop.
+REM Outer loop for azimuthal angles
+<Current Azimuthal Index> = 0;
+Label (L_Azimuthal_Loop);
+<Current Azimuthal Index> = <Current Azimuthal Index> + 1;
+REM -\\------------
+If (<Current Azimuthal Index>, .GT., <Number of Azimuthal Angles>);
+Goto (L_Azimuthal_Loop_x);
+Endif ();
+REM -//------------
+<i> = <Current Azimuthal Index> - 1;
+<Current Azimuthal Angle> = '<Azimuthal Angles Content>[<i>]';
+REM -\\------------
+If (<Enable XRTA Rotation>, .EQ., TRUE);
+<LogLine> = 'Moving XRTA to azimuthal angle: <Current Azimuthal Angle>° (angle <[,0]Current Azimuthal Index> of <[,0]Number of Azimuthal Angles>)';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+REM Call XRTA rotation macro
+CallMacro ('<Macro Path>\XRTA_Rotation.mtx',{'<Current Azimuthal Angle>', '<XRTA Command Path>', '<XRTA Python Script>'},{'<XRTA Return Code>', '<XRTA Message>', '<XRTA Formatted Angle>'});
+REM Log the result
+<LogLine> = 'XRTA motion result: <XRTA Message>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+REM -\\------------
+If ('<XRTA Return Code>', .NE., '0');
+<LogLine> = 'XRTA motion FAILED with code <XRTA Return Code>: <XRTA Message>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('XRTA motion error (code <XRTA Return Code>):<strLF><strLF><XRTA Message><strLF><strLF>Aborting measurement sequence.', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+REM -//------------
+REM Wait for stage to settle (configurable in XRTA setup dialog)
+Timer (WAITTIME, <XRTA Settling Time>);
+Endif ();
+REM -//------------
+REM  find and read angle list:
+<Angle List Contents> = ReadTextFile ('<Angle List Path>\<Angle List Filename>');
+REM
+REM -\\------------
+If (MACROERROR, .EQ., TRUE);
+TextToFile ('<Macro Path>', '<err0File>', 'MACROERROR', REPLACE_TEXT);
+<errCont> = ReadTextFile ('<Macro Path>\<err0File>');
+<Message> = '<errCont>[0]';
+<LogLine> = 'Angle List  <Angle List Path>\<Angle List Filename>:  Access error,  <Message>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('Error during Angle List Access:', ON_SCREEN, NO_TIMEOUT);
+Message ('<Message>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+REM -//------------
+REM
+REM  Angle list loaded, count lines:
+<Number of Angle List Lines> = GetArrayCount (<Angle List Contents>);
+<LogLine> = 'Angle List  <Angle List Path>\<Angle List Filename> loaded, <[,0]Number of Angle List Lines> entries, Mode  <Mode> ';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+REM
+<LogLine> = 'List File  <List Path>\<List File>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+REM
+REM ---------------------------
+<TO1> = 'A 513List  Measurement in Mode <Mode>:';
+<TO2> = 'Angle List  <Angle List Path>\<Angle List Filename>';
+<TO3> = '<[,0]Number of Angle List Lines> angle list entries';
+<TO4> = '';
+<TO6> = 'Experiment  <Experiment Path>\<Experiment Filename>';
+<TO5> = ' ';
+<TO7> = ' ';
+<TO8> = ' ';
+<TO9> = ' ';
+<TO10> = ' ';
+StaticMessage (SHOW, {'<TO1>', '<TO2>', '<TO3>', '<TO4>', '<TO5>', '<TO6>', '<TO7>', '<TO8>', '<TO9>', '<TO10>'});
+REM
+REM
+REM
+REM Reference file handling kept out of loop range for single references and ref seque:
+REM
+REM <Reference Sequence from Disk Path>
+REM
+REM -\\------------if Spl measurement sequence active:
+If (<flag_Ref>, .EQ., FALSE);
+REM
+REM -----\\------------
+If (<Use Single Reference Spectrum>, .EQ., TRUE);
+REM ---------\\------------
+If (<Use one Preloaded Reference>, .EQ., TRUE);
+REM  loaded by user before, do nothing
+Else ();
+REM ---------==------------
+REM  Load single reference spectrum
+<$ResultFile 1> = Load (0, {COF=0, DAP='<Path Single Reference>', DAF='<Filename Single Reference>', DBT=0});
+LoadReference ([<$ResultFile 1>:Spec], {});
+Unload ([<$ResultFile 1>:Spec], {});
+Endif ();
+REM ---------//------------
+Else ();
+REM ---------==------------Spl. meas, no single ref, else ref sequence from disk:
+REM
+<Current Path Ref > = '<Reference Sequence from Disk Path>';
+REM
+Endif ();
+REM -----//------------endif single Ref.
+REM
+REM -==------------else Mode Ref, set dest path and copy angle list to this folder:
+Else ();
+REM  Reference Path for this sequence, use GetTime values from the start of these measurements:
+REM
+<Destination Path> = '<New Reference Path Stem>\<[4,0]yy><[2,0]mm><[2,0]dd>_<[2,0]hh><[2,0]mmin><[2,0]ss>';
+REM  Create destination folder by writing a placeholder file, then Copy Angle List:
+TextToFile ('<Destination Path>', 'creating_folder.tmp', '', REPLACE_TEXT);
+Copy ('<Angle List Path>\<Angle List Filename>', '<Destination Path>\<Angle List Filename>');
+REM
+Endif ();
+REM -//------------if Spl meas.
+REM
+REM -----------------------end of first reference file handling
+REM
+REM  Initialize Loop Parameters, i: index starting with 0, j: line number
+REM
+<j> = 0;
+REM
+REM ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\\
+REM
+REM Loop of lines of the angle list:
+REM
+Label (L_Loop);
+<j> = <j>+1;
+<i> = <j>-1;
+REM -\\------------
+If (<j>, .GT., <Number of Angle List Lines>);
+Goto (L_Loop_x);
+Endif ();
+REM -//------------
+REM
+REM -\\------------
+If (<Reset polarizers to 0 in each access>, .EQ., TRUE);
+<Reset 1   No Reset 0> = '1';
+Else ();
+REM -==------------
+<Reset 1   No Reset 0> = '0';
+Endif ();
+REM -//------------
+REM
+<Line> = '<Angle List Contents>[<i>]';
+<LogLine> = '   Line <j>:  <Line>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+REM
+CallMacro ('<Macro Path>\NoBlanks.MTX', {'<Line>'}, {'<Line>'});
+<NoBlanks Results Contents> = ReadTextFile ('<Macro Path>\<NoBlanks Results filename>');
+<Line> = '<NoBlanks Results Contents>[0]';
+REM
+<pSlash> = FindString ('<Line>', '/', NOCASE);
+<pBlank> = FindString ('<Line>', ' ', NOCASE);
+<pBlank1> = <pBlank> + 1;
+REM
+REM -\\------------
+If (<pSlash>, .EQ., -1);
+Goto (L_equal_angles);
+Else ();
+REM -==------------
+Goto (L_different_angles);
+Endif ();
+REM -//------------
+REM
+REM -----------------------------------------------------------
+REM
+Label (L_equal_angles);
+REM
+REM
+CallMacro ('<Macro Path>\A121_in_A513List.MTX', {'<Line>', '<A121 Adress 1>', '<A121 Adress 2>', '<Enable A121_1>', '<Enable A121_2>', '<Reset 1   No Reset 0>'}, {'<RC A121_1>', '<RC A121_2>', '<Msg A121_1>', '<Msg A121_2>', '<Angle Line>', '<Filename string 1>'});
+REM
+<Angle1> = '<Angle Line>';
+<Angle2> = '<Angle Line>';
+<Angle String> = '<Filename string 1>';
+Goto (L_Read_Angles_x);
+REM
+Label (L_different_angles);
+REM
+REM get angle string 1 before the slash:###
+REM
+<Length of line> = GetLength ('<Line>');
+<Length String Angle1> = <pSlash> - <pBlank1>;
+<Angle1> = '<[<pBlank1>,<Length String Angle1>]Line>';
+REM
+REM polarizer actions 1 if needed:
+REM
+REM
+CallMacro ('<Macro Path>\A121_in_A513List.MTX', {'<Angle1>', '<A121 Adress 1>', '<A121 Adress 2>', '<Enable A121_1>', '<Enable A121_2>', '<Reset 1   No Reset 0>'}, {'<RC A121_1>', '<RC A121_2>', '<Msg A121_1>', '<Msg A121_2>', '<Angle1>', '<Filename string 1>'});
+REM
+REM
+REM get angle string 2 after the slash:###
+REM
+<Length String Angle2> = <Length of line>-<pSlash>-1;
+<pSlash1> = <pSlash> + 1;
+<Angle2> = '<[<pSlash1>,<Length String Angle2>]Line>';
+REM
+REM polarizer actions 2 if needed:
+REM
+CallMacro ('<Macro Path>\NoBlanks.MTX', {'<Angle2>'}, {'<Angle2>'});
+<NoBlanks Results Contents> = ReadTextFile ('<Macro Path>\<NoBlanks Results filename>');
+<Angle2> = '<NoBlanks Results Contents>[0]';
+REM
+CallMacro ('<Macro Path>\A121_in_A513List.MTX', {'<Angle2>', '<A121 Adress 1>', '<A121 Adress 2>', '<Enable A121_1>', '<Enable A121_2>', '<Reset 1   No Reset 0>'}, {'<RC A121_1>', '<RC A121_2>', '<Msg A121_1>', '<Msg A121_2>', '<Angle2>', '<Filename string 2>'});
+REM
+<Angle String> = '<Filename string 1>_<Filename string 2>';
+REM
+REM -----------------------------------------------------------
+REM
+Label (L_Read_Angles_x);
+REM
+<nAngle1> = <Angle1>;
+<nAngle2> = <Angle2>;
+REM;
+<TO3> = '<[,0]Number of Angle List Lines> angle list entries';
+<TO4> = 'Line <j>   as part of the filenames:  <Angle String>';
+REM
+REM -\\------------
+If (<Enable XRTA Rotation>, .EQ., TRUE);
+<TO5> = 'Azimuthal angle: <Current Azimuthal Angle>° (step <[,0]Current Azimuthal Index> of <[,0]Number of Azimuthal Angles>)';
+Else ();
+<TO5> = ' ';
+Endif ();
+REM -//------------
+REM -\\------------
+If (<flag_Ref>, .EQ., TRUE);
+REM
+<TO7> = 'New reference path:  <Destination Path>';
+<TO8> = 'Filename stem:  <New Reference Filename Stem>';
+Else ();
+REM -==------------
+<TO7> = 'Meas. path:  <Measurement Path>';
+<TO8> = 'Filename stem:  <Sample Filename Stem>';
+Endif ();
+REM -//------------
+<TO9> = ' ';
+StaticMessage (SHOW, {'<TO1>', '<TO2>', '<TO3>', '<TO4>', '<TO5>', '<TO6>', '<TO7>', '<TO8>', '<TO9>', '<TO10>', '<TO11>', '<TO12>', '<TO13>', '<TO14>'});
+REM -\\------------
+If (<A513 with motors for angles>, .EQ., TRUE);
+CallMacro ('<Macro Path>\A513sub.mtx', {'<nAngle1>', '<nAngle2>'}, {'<RCSub>', '<MessageSub>'});
+Else ();
+REM -==------------ without motors for angles:
+CallMacro ('<Macro Path>\A513subwA.mtx', {'<nAngle1>', '<nAngle2>'}, {'<RCSub>', '<MessageSub>'});
+Endif ();
+REM -//------------
+REM
+REM -\\------------
+If ('<RCSub>', .EQ., '0');
+Else ();
+REM -==------------
+Message ('A513 unit error for <Angle String>: <MessageSub>', ON_SCREEN, NO_TIMEOUT);
+StaticMessage (HIDE, {});
+Goto (L_E1);
+Endif ();
+REM -//------------
+REM
+REM  A 513 reflection unit is in position.
+REM
+REM -\\------------
+If (<flag_Ref>, .EQ., TRUE);
+REM
+REM
+REM  Ref Filename:
+REM
+REM -\\------------
+If (<Enable XRTA Rotation>, .EQ., TRUE);
+<Current Filename Ref> = '<New Reference Filename Stem>_az<XRTA Formatted Angle>_<Angle String>_R.0';
+Else ();
+<Current Filename Ref> = '<New Reference Filename Stem>_<Angle String>_R.0';
+Endif ();
+REM -//------------
+REM
+REM
+REM Attach line from angle list to sample form string:
+REM
+<Current SFM> = '<Sample form>  <Angle String>';
+REM
+MeasureReference (0, {EXP='<Experiment Filename>', XPP='<Experiment Path>', CNM='<Operator name>', NSR='<Number of Scans Reference>', RES='<Resolution>', SFM='<Current SFM>', SNM='<Sample name>'});
+<$ResultFile 2> = SaveReference (0, {EXP='<Experiment Filename>', XPP='<Experiment Path>', CNM='<Operator name>', NAM='<Current Filename Ref>', PTH='<Destination Path>', SFM='<Sample form>', SNM='<Sample name>'});
+REM
+REM
+<Current Path> = GetParameter ([<$ResultFile 2>:ScRf], PAT);
+<Current Filename> = GetParameter ([<$ResultFile 2>:ScRf], NAM);
+REM
+REM List Ref:
+REM
+<List Path> = '<Measurement Path>';
+<List File> = 'List_<[4,0]yy><[2,0]mm><[2,0]dd>_<[2,0]hh>.<[2,0]mmin>.<[2,0]ss>.txt';
+TextToFile ('<List Path>', '<List File>', '<Current Path><tab><Current Filename><tab><Mode><tab><Angle String>', APPEND_TEXT);
+Unload ([<$ResultFile 2>:ScRf], {});
+REM
+Else ();
+REM -==------------else Spl:
+REM
+REM  Perform Sample Measurement, load reference, if needed:
+REM
+REM -----\\------------
+If (<Use Single Reference Spectrum>, .EQ., FALSE);
+<Scan Path Mask> = '<Current Path Ref >\*_<Angle String>_R.0';
+CallMacro ('<Macro Path>\ScanPath1.MTX', {'<Scan Path Mask>', '<Scan Path Msg 1 No Msg 0>'}, {'<Message>', '<n Dir List Ref entries>', '<Current Filename Ref>'});
+REM
+REM ---------\\------------
+If (<Message>, .EQ., 'OK');
+<Reference Error Flag> = FALSE;
+REM ---------==------------else ref not found:
+Else ();
+<Reference Error Flag> = TRUE;
+<LogLine> = 'Reference spectrum not found as <Current Path Ref >\*_<Angle String>_R.0, <Message>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Endif ();
+REM ---------//------------
+REM
+<$ResultFile 3> = Load (0, {COF=0, DAP='<Current Path Ref >', DAF='<Current Filename Ref>', DBT=0});
+REM
+REM -------------\\------------
+If (MACROERROR, .EQ., TRUE);
+TextToFile ('<Macro Path>', '<err0File>', 'MACROERROR', REPLACE_TEXT);
+<errCont> = ReadTextFile ('<Macro Path>\<err0File>');
+<Message> = '<errCont>[0]';
+<LogLine> = 'Load File failed for <Current Path Ref >\<Current Filename Ref>  as a Reference, message: <Message>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('<LogLine>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+REM -------------//------------
+REM
+LoadReference ([<$ResultFile 3>:Spec], {});
+REM  Reference loaded.
+Unload ([<$ResultFile 3>:Spec], {});
+REM
+Endif ();
+REM -----//------------endif use single ref.
+REM
+REM -\\------------
+If (<Enable XRTA Rotation>, .EQ., TRUE);
+<Current Meas Filename> = '<Sample Filename Stem>_az<XRTA Formatted Angle>_<Angle String>_S.0';
+Else ();
+<Current Meas Filename> = '<Sample Filename Stem>_<Angle String>_S.0';
+Endif ();
+REM -//------------
+<Current SFM> = '<Sample form>, <Line>';
+REM
+<$ResultFile 4> = MeasureSample (0, {EXP='<Experiment Filename>', XPP='<Experiment Path>', NAM='<Current Meas Filename>', NSS=<Number of Scans Sample>, PTH='<Measurement Path>', RES=<Resolution>, SNM='<Sample name>', SFM='<Current SFM>', CNM='<Operator name>'});
+REM
+REM -----\\------------
+If (MACROERROR, .EQ., TRUE);
+TextToFile ('<Macro Path>', '<err0File>', 'MACROERROR', REPLACE_TEXT);
+<errCont> = ReadTextFile ('<Macro Path>\<err0File>');
+<Message> = '<errCont>[0]';
+<LogLine> = 'MeasureSample failed, message: <Message>';
+CallMacro ('<Macro Path>\Log.mtx', {'<Macro name>', '<LogLine>'}, {});
+Message ('<LogLine>', ON_SCREEN, NO_TIMEOUT);
+Goto (L_E1);
+Endif ();
+REM -----//------------
+REM
+<Current Path> = GetParameter ([<$ResultFile 4>:Spec], PAT);
+<Current Filename> = GetParameter ([<$ResultFile 4>:Spec], NAM);
+<List Line> = '<Current Path><tab><Current Filename><tab><Mode><tab><Angle String>';
+TextToFile ('<List Path>', '<List File>', '<List Line>', APPEND_TEXT);
+REM
+REM -\\------------
+If (<OPUS3D available>, .EQ., TRUE);
+<i Ass3DList> = <i Ass3DList> + 1;
+<Ass3DList> = '<Ass3DList><Current Path>\<Current Filename><strLF>';
+Endif ();
+REM -//------------
+REM
+REM -----\\------------
+If (<Unload Sample Spectra>, .EQ., TRUE);
+Unload ([<$ResultFile 4>], {});
+Endif ();
+REM -----//------------
+Endif ();
+REM -//------------endif Ref ###
+REM
+Goto (L_Loop);
+REM
+REM
+REM ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
+REM
+REM
+Label (L_Loop_x);
+REM Completed one full pass through angle-list lines; continue with next azimuth index.
+Goto (L_Azimuthal_Loop);
+REM End of azimuthal angle loop
+Label (L_Azimuthal_Loop_x);
+REM
+If (<flag_Ref>, .EQ., TRUE);
+Message ('A 513List <strLF><strLF>Angle list <Angle List Path>\<Angle List Filename> <crlf><crlf> (Mode <Mode>)  executed.<strLF><strLF><strLF>New reference sequence stored to:<strLF><strLF><Destination Path>', ON_SCREEN, NO_TIMEOUT);
+<Reference Sequence from Disk Path> = '<Destination Path>';
+Else ();
+If (<Assemble 3D file>, .EQ., TRUE);
+<Ass3D Filename> = '<Sample Filename Stem>_3D.0';
+<i Ass3DList> = <i Ass3DList>-1;
+<$ResultFile 8> = AssembleGC (0, {QA6='<Current Path>', QA7='<Ass3D Filename>', QA8=4000.000000, QA9=400.000000, QAA=1, QAB='<Axis 3D>', QAC=<Axis 3D Start value>, QAD=<Axis 3D End value>, LST='<Ass3DList>', BLK='', ABA=1, AWL=0});
+Endif ();
+REM
+Message ('A 513 Angle list <Angle List Path>\<Angle List Filename> <crlf><crlf> (Mode <Mode>)  executed.<strLF><strLF><strLF>Sample spectra sequence stored to:<strLF><strLF><Current Path>', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+StaticMessage (HIDE, {});
+Goto (L_E1);
+REM
+Label (L_Exit);
+
+PARAMETER SECTION
+
+ 

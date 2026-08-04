@@ -1,0 +1,252 @@
+VARIABLES SECTION
+
+REM ================================================================
+REM XRTA_Rotation.mtx  Vs. 4.0
+REM
+REM ROOT CAUSE OF ALL PREVIOUS FAILURES:
+REM   "C:\Program Files\Python311\python.exe" contains a space.
+REM   OPUS ExternalProgram XPR= does not quote the path when calling
+REM   Windows CreateProcess, so "C:\Program" is treated as the exe
+REM   and "Files\Python311\python.exe" as the argument. Windows
+REM   cannot find "C:\Program" so nothing runs, no MACROERROR is
+REM   raised (ExternalProgram silently fails to launch), macro
+REM   continues, done file never appears, timeout fires.
+REM
+REM FIX: XPR points to run_xrta.bat which lives in XRTA_Control
+REM   (path has NO spaces). The .bat file internally quotes the
+REM   python.exe path correctly. It calls xrta_run.py which calls
+REM   move_stage.py. All output goes to python_output.txt.
+REM
+REM FILES NEEDED in XRTA_Control folder:
+REM   run_xrta.bat   <- XPR points here (no spaces in path)
+REM   xrta_run.py    <- called by bat, calls move_stage.py
+REM   move_stage.py  <- your existing stage control script (unchanged)
+REM   stage_utils.py <- your existing utility module (unchanged)
+REM   Xeryon.py etc  <- your existing Xeryon library (unchanged)
+REM ================================================================
+
+STRING <Title0> = 'XRTA Rotation Stage Control';
+STRING <Version Info> = 'XRTA_Rotation.mtx  Vs. 4.0';
+STRING <Target Angle> = '0.0';
+STRING <Command File Path> = 'C:\Users\Public\Documents\Bruker\OPUS_8.7.10\Macro\XRTA_Control';
+STRING <Bat Launcher> = 'run_xrta.bat';
+STRING <Return Code> = '0';
+STRING <Message> = 'OK';
+STRING <Formatted Angle> = '0';
+STRING <Command File> = 'angle_cmd.txt';
+STRING <Done File> = 'angle_done.txt';
+NUMERIC <Timeout Seconds> = 60.000000000000000;
+NUMERIC <Poll Interval> = 1.000000000000000;
+STRING <Full Done File Path> = '';
+STRING <Macro Path> = '';
+BOOL <Motion Complete> = FALSE;
+NUMERIC <Time Elapsed> = 0.000000000000000;
+STRING <Done File Content> = '';
+NUMERIC <Angular Error> = 0.000000000000000;
+STRING <Diag File> = 'xrta_diag.txt';
+STRING <Test Read> = '';
+STRING <Ignored1> = '';
+STRING <Ignored2> = '';
+
+PROGRAM SECTION
+
+REM --- INPUT: Accept parameters from A513List.mtx caller ---
+REM A513List passes Target Angle, Command File Path, Python Script.
+REM We accept them into the dialog but IGNORE Command File Path and
+REM Python Script - the hardcoded values in VARIABLES above are used.
+REM This prevents the caller from accidentally overriding our paths.
+UserDialog (0, STANDARD, EDIT:'<Target Angle>', EDIT:'<Ignored1>', EDIT:'<Ignored2>', BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK);
+
+<Macro Path> = GetMacroPath ();
+<Full Done File Path> = '<Command File Path>\<Done File>';
+
+REM ================================================================
+REM DIAG-0: First write proves the directory exists
+REM If xrta_diag.txt does NOT appear after running, the XRTA_Control
+REM folder path in VARIABLES above is wrong.
+REM ================================================================
+TextToFile ('<Command File Path>', '<Diag File>', '=== XRTA_Rotation.mtx Vs.4.0 ===', REPLACE_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'DIAG-0: MacroPath     = [<Macro Path>]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'DIAG-0: Target Angle  = [<Target Angle>]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'DIAG-0: Control Dir   = [<Command File Path>]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'DIAG-0: Bat Launcher  = [<Command File Path>\<Bat Launcher>]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'DIAG-0: Done File     = [<Full Done File Path>]', APPEND_TEXT);
+
+REM ================================================================
+REM DIAG-1: Confirm directory is writable
+REM ================================================================
+TextToFile ('<Command File Path>', 'diag_write_test.txt', 'write_ok', REPLACE_TEXT);
+REM -\\------------
+If (MACROERROR, .EQ., TRUE);
+<Return Code> = '1';
+<Message> = 'DIAG-1 FAIL: Cannot write to <Command File Path> - check folder exists';
+TextToFile ('<Command File Path>', '<Diag File>', '<Message>', APPEND_TEXT);
+Goto (L_Exit);
+Endif ();
+REM -//------------
+TextToFile ('<Command File Path>', '<Diag File>', 'DIAG-1 OK: Directory is writable', APPEND_TEXT);
+
+REM ================================================================
+REM Initialize
+REM ================================================================
+<Return Code> = '0';
+<Message> = 'OK';
+<Formatted Angle> = '<Target Angle>';
+StaticMessage (SHOW, {'XRTA: Rotating to <Target Angle> degrees'});
+
+REM ================================================================
+REM STEP 1: Write target angle to command file
+REM ================================================================
+TextToFile ('<Command File Path>', '<Command File>', '<Target Angle>', REPLACE_TEXT);
+REM -\\------------
+If (MACROERROR, .EQ., TRUE);
+<Return Code> = '1';
+<Message> = 'STEP-1 FAIL: Cannot write angle_cmd.txt';
+TextToFile ('<Command File Path>', '<Diag File>', '<Message>', APPEND_TEXT);
+Goto (L_Exit);
+Endif ();
+REM -//------------
+<Test Read> = ReadTextFile ('<Command File Path>\<Command File>');
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-1 OK: angle_cmd.txt = [<Test Read>[0]]', APPEND_TEXT);
+
+REM ================================================================
+REM STEP 2: Delete stale done file
+REM ================================================================
+<Done File Content> = ReadTextFile ('<Full Done File Path>');
+REM -\\------------
+If (MACROERROR, .EQ., FALSE);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-2: Stale done file present - deleting', APPEND_TEXT);
+Delete ('<Full Done File Path>');
+Else ();
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-2 OK: No stale done file', APPEND_TEXT);
+Endif ();
+REM -//------------
+
+REM ================================================================
+REM STEP 3: Launch run_xrta.bat via ExternalProgram
+REM
+REM XPR = full path to run_xrta.bat (NO spaces in this path)
+REM       The bat file internally handles "C:\Program Files\..." quoting.
+REM XPA = empty string (bat file takes no arguments - it reads angle_cmd.txt)
+REM XPF = 1  (not detached, required for XCW to work)
+REM XST = 0  (start program, pipe)
+REM XCW = 1  (wait for bat+python to finish before macro continues)
+REM XWS = 0  (normal/visible window - set to 2=minimized once working)
+REM ================================================================
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3: Launching run_xrta.bat via ExternalProgram', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3: XPR=[<Command File Path>\<Bat Launcher>]', APPEND_TEXT);
+
+TextToFile ('<Command File Path>', 'diag_pre_ep.txt', 'pre-ExternalProgram', REPLACE_TEXT);
+
+ExternalProgram (0, {XPR='<Command File Path>\<Bat Launcher>', XPF=1, XST=0, XCW=1, XWS=0});
+
+TextToFile ('<Command File Path>', 'diag_post_ep.txt', 'post-ExternalProgram', REPLACE_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3: ExternalProgram returned', APPEND_TEXT);
+
+REM -\\------------
+If (MACROERROR, .EQ., TRUE);
+<Return Code> = '1';
+<Message> = 'STEP-3 FAIL: MACROERROR - run_xrta.bat not found or OPUS lacks ExternalProgram rights';
+TextToFile ('<Command File Path>', '<Diag File>', '<Message>', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'Check bat file at: <Command File Path>\<Bat Launcher>', APPEND_TEXT);
+Goto (L_Exit);
+Endif ();
+REM -//------------
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 OK: bat file completed (XCW=1 waited)', APPEND_TEXT);
+
+REM Read python_output.txt written by run_xrta.bat + xrta_run.py
+<Test Read> = ReadTextFile ('<Command File Path>\python_output.txt');
+REM -\\------------
+If (MACROERROR, .EQ., TRUE);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 DIAG: python_output.txt not found - bat file did not run python', APPEND_TEXT);
+Else ();
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 python_output L01=[<Test Read>[0]]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 python_output L02=[<Test Read>[1]]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 python_output L03=[<Test Read>[2]]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 python_output L04=[<Test Read>[3]]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 python_output L05=[<Test Read>[4]]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 python_output L06=[<Test Read>[5]]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 python_output L07=[<Test Read>[6]]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 python_output L08=[<Test Read>[7]]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 python_output L09=[<Test Read>[8]]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 python_output L10=[<Test Read>[9]]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 python_output L11=[<Test Read>[10]]', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-3 python_output L12=[<Test Read>[11]]', APPEND_TEXT);
+Endif ();
+REM -//------------
+
+StaticMessage (SHOW, {'XRTA: Python finished, checking result...'});
+
+REM ================================================================
+REM STEP 4: Check for done file
+REM (Should exist immediately since XCW=1 waited for everything)
+REM ================================================================
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-4: Checking for done file', APPEND_TEXT);
+<Motion Complete> = FALSE;
+<Time Elapsed> = 0;
+
+Label (L_Wait_Loop);
+Timer (WAITTIME, <Poll Interval>);
+<Time Elapsed> = <Time Elapsed> + <Poll Interval>;
+
+REM -\\------------
+If (<Time Elapsed>, .GT., <Timeout Seconds>);
+<Return Code> = '3';
+<Message> = 'Timeout: angle_done.txt not found after <[,0]Timeout Seconds>s';
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-4 TIMEOUT: <Message>', APPEND_TEXT);
+TextToFile ('<Command File Path>', '<Diag File>', 'HINT: See python_output lines above for move_stage.py errors', APPEND_TEXT);
+Goto (L_Exit);
+Endif ();
+REM -//------------
+
+<Done File Content> = ReadTextFile ('<Full Done File Path>');
+REM -\\------------
+If (MACROERROR, .EQ., FALSE);
+<Motion Complete> = TRUE;
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-4 OK: Done file at <[,1]Time Elapsed>s = [<Done File Content>[0]]', APPEND_TEXT);
+
+REM -\\------------
+If ('<Done File Content>[0]', .EQ., '');
+<Return Code> = '2';
+<Message> = 'Done file is empty';
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-4 FAIL: Done file empty', APPEND_TEXT);
+Goto (L_Exit);
+Endif ();
+REM -//------------
+
+<Angular Error> = '<Done File Content>[0]';
+
+REM -\\------------
+If (<Angular Error>, .GT., 100);
+<Return Code> = '2';
+<Message> = 'Python reported a motion error - check XRTA_Control\xrta_log.txt';
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-4 FAIL: Error sentinel in done file: [<Done File Content>[0]]', APPEND_TEXT);
+Goto (L_Exit);
+Endif ();
+REM -//------------
+
+REM -\\------------
+If (<Angular Error>, .GT., 0.1);
+<Return Code> = '2';
+<Message> = 'Positioning error <[,3]Angular Error> deg (target: <Target Angle> deg)';
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-4 WARN: <Message>', APPEND_TEXT);
+Else ();
+<Return Code> = '0';
+<Message> = 'Stage at <Target Angle> deg (error: <[,3]Angular Error> deg)';
+TextToFile ('<Command File Path>', '<Diag File>', 'STEP-4 SUCCESS: <Message>', APPEND_TEXT);
+Endif ();
+REM -//------------
+Goto (L_Exit);
+Endif ();
+REM -//------------
+
+Goto (L_Wait_Loop);
+
+Label (L_Exit);
+TextToFile ('<Command File Path>', '<Diag File>', '=== EXIT RC=[<Return Code>] MSG=[<Message>] ===', APPEND_TEXT);
+StaticMessage (HIDE, {});
+
+REM --- OUTPUT: return Return Code, Message, Formatted Angle to A513List.mtx ---
+UserDialog (0, STANDARD, EDIT:'<Return Code>', EDIT:'<Message>', EDIT:'<Formatted Angle>', BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK);
+
+PARAMETER SECTION
