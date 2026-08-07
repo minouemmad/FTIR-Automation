@@ -2,7 +2,7 @@
 
 import time as t
 from Xeryon import *
-controller = Xeryon("COM3", 115200)
+controller = Xeryon("COM10", 115200)
 axisX = controller.addAxis(Stage.XRTA,"X")
 # axisY = controller.addAxis(Stage.XRTA,"-X")
 

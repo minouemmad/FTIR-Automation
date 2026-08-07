@@ -10,7 +10,7 @@ from linear_act import LinearActuator
 
 # Use absolute paths relative to this script's location
 SCRIPT_DIR    = os.path.dirname(os.path.abspath(__file__))
-COM_PORT      = "COM3"
+COM_PORT      = "COM10"
 BAUD_RATE     = 115200
 COMMAND_FILE  = os.path.join(SCRIPT_DIR, "angle_cmd.txt")
 DONE_FILE     = os.path.join(SCRIPT_DIR, "angle_done.txt")
@@ -19,7 +19,7 @@ KILL_FILE     = os.path.join(SCRIPT_DIR, "kill_switch.txt")   # create this file
 HEIGHT_FILE   = os.path.join(SCRIPT_DIR, "actuator_height.txt")  # 0.0–1.0 fraction of UP travel
 
 # Actuator instance (COM12, defaults from linear_act.py)
-actuator = LinearActuator(port='COM7')
+actuator = LinearActuator(port='COM12')
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -105,32 +105,29 @@ def read_actuator_height() -> float:
 # Core motion sequence
 # ──────────────────────────────────────────────────────────────────────────────
 
-def move_to_angle(target_angle: float, height_fraction: float = 1.0) -> float:
+def move_to_angle(target_angle: float) -> float:
     """
     Full sequence for one target angle:
       1. Check kill switch (abort before any motion if active)
-      2. Push actuator DOWN fully
+      2. Pull actuator fully UP
       3. Check kill switch (abort before rotation if triggered after step 2)
       4. Rotate XRTA stage to target_angle  (recalibration already done in main)
-      5. Check kill switch (keep actuator DOWN if triggered after rotation)
-      6. Pull actuator UP by height_fraction of full travel
-         height_fraction=1.0 → fully up; 0.5 → halfway; 0.0 → stay down
     Returns the positioning error in degrees.
+    Actuator is driven DOWN by main() after all angles are complete.
     """
     try:
         # ── Kill switch guard ──────────────────────────────────────────────
         if check_kill_switch():
             raise RuntimeError("Kill switch active - aborting before move")
 
-        # ── Step 1: Actuator down ──────────────────────────────────────────
-        log_message("Pushing actuator DOWN before rotation")
-        actuator.move(LinearActuator.DOWN)
-        log_message("Actuator fully down")
+        # ── Step 1: Actuator UP before rotation ────────────────────────────
+        log_message("Pulling actuator UP before rotation")
+        actuator.move(LinearActuator.UP)
+        log_message("Actuator fully up")
 
-        # ── Kill switch guard after down ───────────────────────────────────
+        # ── Kill switch guard after UP ─────────────────────────────────────
         if check_kill_switch():
-            log_message("Kill switch active - keeping actuator DOWN, aborting rotation")
-            raise RuntimeError("Kill switch active after actuator down")
+            raise RuntimeError("Kill switch active after actuator UP")
 
         # ── Step 2: Rotate stage ───────────────────────────────────────────
         log_message(f"Starting rotation to {target_angle}°")
@@ -152,22 +149,6 @@ def move_to_angle(target_angle: float, height_fraction: float = 1.0) -> float:
 
         controller.stop()
 
-        # ── Kill switch guard after rotation ───────────────────────────────
-        if check_kill_switch():
-            log_message("Kill switch active - keeping actuator DOWN after rotation")
-            raise RuntimeError("Kill switch active after rotation")
-
-        # ── Step 3: Actuator up (partial or full) ─────────────────────────
-        if height_fraction <= 0.0:
-            log_message("Height fraction = 0 - actuator remains DOWN (contact/no air-gap mode)")
-        else:
-            log_message(
-                f"Pulling actuator UP (fraction={height_fraction:.3f} ->"
-                f" {actuator.run_time * height_fraction:.2f}s of {actuator.run_time:.2f}s full travel)"
-            )
-            actuator.move(LinearActuator.UP, run_time_override=actuator.run_time * height_fraction)
-            log_message("Actuator UP move complete")
-
         return err
 
     except Exception as e:
@@ -188,6 +169,20 @@ def move_to_angle(target_angle: float, height_fraction: float = 1.0) -> float:
 def main():
     """File-based entry point for OPUS macros."""
     try:
+        # ── Start up actuator connection ───────────────────────────────────
+        log_message("Starting up actuator connection")
+        if not actuator.connect():
+            raise RuntimeError("Failed to connect to actuator at startup")
+        log_message("Actuator connected and ready")
+
+        # ── FIRST ACTION: actuator fully UP ────────────────────────────────
+        # Always retract the actuator at program start, unconditionally and
+        # regardless of the rotation stage's current position, so the stage
+        # is guaranteed clear before recalibration or any rotation.
+        log_message("Startup: driving actuator fully UP (unconditional)")
+        actuator.move(LinearActuator.UP)
+        log_message("Actuator fully up - safe to move rotation stage")
+
         if not os.path.exists(COMMAND_FILE):
             raise FileNotFoundError(f"{COMMAND_FILE} not found")
 
@@ -200,16 +195,6 @@ def main():
         if check_kill_switch():
             log_message("WARNING: stale kill_switch.txt found at startup - removing it")
             os.remove(KILL_FILE)
-
-        # ── Read partial height setting once for the whole run ─────────────
-        height_fraction = read_actuator_height()
-
-        # ── Actuator DOWN before calibration ──────────────────────────────
-        # The stage must be pressed down during the index search so the
-        # prism is in contact and the rotation axis is loaded correctly.
-        log_message("Pushing actuator DOWN before recalibration")
-        actuator.move(LinearActuator.DOWN)
-        log_message("Actuator down - starting recalibration")
 
         # ── Recalibrate BEFORE any motion ──────────────────────────────────
         # recalibrate.py performs the correct findIndex() sequence.
@@ -234,7 +219,12 @@ def main():
                 log_message("Done file written with kill-switch sentinel (999)")
                 return
 
-            last_err = move_to_angle(target, height_fraction)
+            last_err = move_to_angle(target)
+
+        # ── Actuator DOWN after all rotations complete ─────────────────────
+        log_message("All rotations complete - driving actuator DOWN")
+        actuator.move(LinearActuator.DOWN)
+        log_message("Actuator fully down")
 
         with open(DONE_FILE, "w") as f:
             f.write(f"{last_err:.4f}")

@@ -16,10 +16,10 @@ def _map_value(value, in_min, in_max, out_min, out_max):
     return int((value - in_min) * (out_max - out_min) / (in_max - in_min) + out_min)
 
 class LinearActuator:
-    DOWN = 0
-    UP = 1
+    DOWN = 1
+    UP = 0
 
-    def __init__(self, port='COM7', baud=9600, speed=SPEED, run_time=RUN_TIME,
+    def __init__(self, port='COM12', baud=9600, speed=SPEED, run_time=RUN_TIME,
                  in1_pin=IN1_PIN, in2_pin=IN2_PIN, pwm_pin=PWM_PIN):
         self.port = port
         self.baud = baud
@@ -100,7 +100,7 @@ class LinearActuator:
             print(f"run_time={actual_run_time:.3f}s - no motion.")
             return
 
-        label = "DOWN (forward)" if direction == self.DOWN else "UP (reverse)"
+        label = "DOWN (forward)" if direction == self.UP else "UP (reverse)"
         print(f"\n▶ Moving: {label} for {actual_run_time:.3f}s at speed {self.speed}%")
 
         try:
