@@ -1,0 +1,61 @@
+VARIABLES SECTION
+
+*STRING <Title0> = 'ReplaceChar.mtx';
+*STRING <Macro Path> = '';
+*STRING <Input String> = 'Fehler bei der Makro Ausführung';
+*STRING <Character to delete> = '';
+*STRING <Character to replace it> = '';
+STRING <temp> = '';
+*STRING <s1> = 'P';
+*STRING <s2> = '90,1)';
+*NUMERIC <Len1> = 0.000000000000000;
+*NUMERIC <Len2> = 5.000000000000000;
+*STRING <Result> = '';
+*NUMERIC <Pos. Char to delete> = -1.000000000000000;
+*STRING <result file> = 'ReplaceChar.txt';
+*NUMERIC <Len> = 31.000000000000000;
+
+PROGRAM SECTION
+
+UserDialog ('<Title0>', STANDARD, EDIT:'<Input String>', EDIT:'<Character to delete>', EDIT:'<Character to replace it>', BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK);
+REM
+REM  replace characters like commas which lead into problems if used in static display lines
+REM
+REM  uses a fix to a problem in all OPUS versions until and including 4.0-Beta .113,
+REM  that each comma in the string variable value causes an new line in a static display.
+REM  Many following lines get lost in this case.
+REM     using b8 hex instead of a comma for example
+REM
+REM  other error fixed in this solution: error in the case of square brackets like in strip.mtx
+REM
+REM
+<Macro Path> = GetMacroPath ();
+<temp> = '<Input String>';
+REM ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\\
+Label (L_Loop1);
+<Pos. Char to delete> = FindString ('<temp>', '<Character to delete>', CASE);
+REM -\\------------
+If (<Pos. Char to delete>, .LT., 0);
+Goto (L_Loop1_x);
+Endif ();
+REM -//------------
+<Len> = GetLength ('<temp>');
+<s1> = '<[0,<Pos. Char to delete>]temp>';
+<Pos. Char to delete> = <Pos. Char to delete> + 1;
+<Len2> = <Len> - <Pos. Char to delete>;
+<s2> = '<[<Pos. Char to delete>,<Len2>]temp>';
+<temp> = '<s1><Character to replace it><s2>';
+Goto (L_Loop1);
+REM ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
+Label (L_Loop1_x);
+REM
+REM ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\\
+<Result> = '<temp>';
+<Len> = GetLength ('<Result>');
+TextToFile ('<Macro Path>', '<result file>', '<Result>', REPLACE_TEXT);
+<Result> = '';
+UserDialog ('<Title0>', STANDARD, EDIT:'<Result>', BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK);
+
+PARAMETER SECTION
+
+    

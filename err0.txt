@@ -1,0 +1,6 @@
+Error in macro execution
+Error in line 598
+Cannot execute command line MeasureSample (0, {EXP='MIR-KBR-MCT.XPM', XPP='D:\XPM', NAM='InAs_ATR_Mylar_az0_14p106_S.0', NSS=10, PTH='D:\Data\InAs ATR', RES=2, SNM='InAs', SFM='InAs_ATR_Mylar, 14,p=106', CNM='Mohit', MOP='CNM SFM SNM RES PTH NSS NAM XPP EXP'});
+Illegal value!
+Detector Setting = LN-MCT Photovoltaic Fast AC/DCIN1 [Internal Pos.1]
+No measurement possible, check parameters!

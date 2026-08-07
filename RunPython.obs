@@ -1,0 +1,261 @@
+' RunPython.obs  Vs. 1.2-diag
+' OPUS VBScript (.obs) to launch Python for XRTA stage control
+'
+' KEY FIX: Parameters passed via VBP are delivered via OnOpusInform event,
+' NOT via Form.GetParam(). Form.GetParam() is not a documented OPUS API.
+' The VBP string arrives as the sText argument of OnOpusInform.
+'
+' PARAMETER STRING FORMAT (from XRTA_Rotation.mtx VBP=):
+'   cmd="<quoted python command>"
+'   Example: cmd="\"C:\Program Files\Python311\python.exe\" \"C:\XRTA_Control\move_stage.py\""
+'
+' This script:
+'  1. Receives the VBP string via OnOpusInform
+'  2. Parses the cmd= value out of it
+'  3. Runs the command via WScript.Shell
+'  4. Logs everything to C:\XRTA_Control\vbs_log.txt
+'  5. Calls Form.Close to return control to OPUS (required for VBW=1 to unblock)
+'
+' -----------------------------------------------------------------------
+
+Dim g_cmd As String
+Dim g_log_path As String
+
+' OnLoad fires when the script form is loaded
+Sub Form_OnLoad()
+    g_log_path = "C:\XRTA_Control\vbs_log.txt"
+    g_cmd = ""
+
+    Dim fso
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Dim f
+    Set f = fso.OpenTextFile(g_log_path, 2, True)   ' 2=ForWriting, True=create
+    f.WriteLine Now & " [OnLoad] RunPython.obs loaded. Waiting for OnOpusInform..."
+    f.Close
+    Set f = Nothing
+    Set fso = Nothing
+End Sub
+
+' OnOpusInform fires when OPUS delivers the VBP parameter string
+' sText contains the raw VBP string, e.g.:  cmd="\"python.exe\" \"script.py\""
+Sub Form_OnOpusInform(ByVal sText As String)
+    Dim fso
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Dim f
+    Set f = fso.OpenTextFile(g_log_path, 8, True)   ' 8=ForAppending
+    f.WriteLine Now & " [OnOpusInform] Raw sText = [" & sText & "]"
+    f.Close
+
+    ' Parse cmd= value from the parameter string
+    ' Format: cmd="<value>"  (value may contain escaped quotes)
+    g_cmd = ParseParam(sText, "cmd")
+
+    Set f = fso.OpenTextFile(g_log_path, 8, True)
+    f.WriteLine Now & " [OnOpusInform] Parsed cmd = [" & g_cmd & "]"
+    f.Close
+    Set f = Nothing
+    Set fso = Nothing
+
+    ' Now that we have the command, execute it
+    RunCommand()
+End Sub
+
+' Parse a named parameter from a key="value" style string
+' Returns the value for the given key, or "" if not found
+Function ParseParam(sText As String, sKey As String) As String
+    ParseParam = ""
+    Dim search As String
+    search = sKey & "="
+    Dim pos As Long
+    pos = InStr(1, sText, search, 1)  ' case-insensitive
+    If pos = 0 Then Exit Function
+
+    Dim rest As String
+    rest = Mid(sText, pos + Len(search))
+
+    ' Strip surrounding quotes if present
+    If Left(rest, 1) = Chr(34) Then
+        ' Value is quoted - find closing quote (not preceded by backslash)
+        Dim endPos As Long
+        endPos = 2
+        Do While endPos <= Len(rest)
+            If Mid(rest, endPos, 1) = Chr(34) Then
+                ' Found closing quote
+                ParseParam = Mid(rest, 2, endPos - 2)
+                ' Unescape internal \" sequences
+                ParseParam = Replace(ParseParam, "\" & Chr(34), Chr(34))
+                Exit Function
+            End If
+            endPos = endPos + 1
+        Loop
+        ' No closing quote found - take everything
+        ParseParam = Mid(rest, 2)
+    Else
+        ' Unquoted value - take until comma or end of string
+        Dim commaPos As Long
+        commaPos = InStr(1, rest, ",")
+        If commaPos > 0 Then
+            ParseParam = Trim(Left(rest, commaPos - 1))
+        Else
+            ParseParam = Trim(rest)
+        End If
+    End If
+End Function
+
+Sub RunCommand()
+    Dim fso
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Dim f
+
+    Set f = fso.OpenTextFile(g_log_path, 8, True)
+    f.WriteLine Now & " [RunCommand] Entering RunCommand"
+    f.Close
+
+    ' ----- FALLBACK: if cmd param was empty (GetParam bug / OnOpusInform not fired) -----
+    ' Use the hardcoded python path as a reliable fallback
+    If Len(Trim(g_cmd)) = 0 Then
+        Set f = fso.OpenTextFile(g_log_path, 8, True)
+        f.WriteLine Now & " [RunCommand] WARNING: cmd is empty! OnOpusInform may not have fired."
+        f.WriteLine Now & " [RunCommand] Falling back to hardcoded path."
+        f.Close
+        ' Hardcoded fallback - adjust path as needed
+        g_cmd = """C:\Users\Public\Documents\Bruker\OPUS_8.7.10\Macro\XRTA_Control\python.exe"" ""C:\Users\Public\Documents\Bruker\OPUS_8.7.10\Macro\XRTA_Control\move_stage.py"""
+        Set f = fso.OpenTextFile(g_log_path, 8, True)
+        f.WriteLine Now & " [RunCommand] Fallback cmd = [" & g_cmd & "]"
+        f.Close
+    End If
+
+    ' ----- STEP A: Prove wsh.Run is working with a trivial echo test -----
+    Dim wsh
+    Set wsh = CreateObject("WScript.Shell")
+
+    Set f = fso.OpenTextFile(g_log_path, 8, True)
+    f.WriteLine Now & " [RunCommand] Testing WScript.Shell with echo..."
+    f.Close
+
+    Dim echoRC As Long
+    echoRC = wsh.Run("cmd /c echo OBS_ECHO_TEST > C:\XRTA_Control\obs_echo_test.txt 2>&1", 0, True)
+
+    Set f = fso.OpenTextFile(g_log_path, 8, True)
+    f.WriteLine Now & " [RunCommand] Echo test RC = " & echoRC
+    f.Close
+
+    ' Check if echo test file was created
+    If fso.FileExists("C:\XRTA_Control\obs_echo_test.txt") Then
+        Set f = fso.OpenTextFile(g_log_path, 8, True)
+        f.WriteLine Now & " [RunCommand] Echo test file created OK - WScript.Shell is working"
+        f.Close
+    Else
+        Set f = fso.OpenTextFile(g_log_path, 8, True)
+        f.WriteLine Now & " [RunCommand] Echo test file NOT created - WScript.Shell may be blocked"
+        f.WriteLine Now & " [RunCommand] HINT: Check if OPUS is running as restricted user"
+        f.Close
+    End If
+
+    ' ----- STEP B: Check python.exe exists -----
+    ' Extract python path from cmd (first quoted token or before first space)
+    Dim pythonPath As String
+    If Left(g_cmd, 1) = Chr(34) Then
+        Dim eq As Long
+        eq = InStr(2, g_cmd, Chr(34))
+        If eq > 0 Then
+            pythonPath = Mid(g_cmd, 2, eq - 2)
+        End If
+    Else
+        Dim sp As Long
+        sp = InStr(g_cmd, " ")
+        If sp > 0 Then
+            pythonPath = Left(g_cmd, sp - 1)
+        Else
+            pythonPath = g_cmd
+        End If
+    End If
+
+    Set f = fso.OpenTextFile(g_log_path, 8, True)
+    f.WriteLine Now & " [RunCommand] Extracted python path = [" & pythonPath & "]"
+    If fso.FileExists(pythonPath) Then
+        f.WriteLine Now & " [RunCommand] python.exe EXISTS at this path"
+    Else
+        f.WriteLine Now & " [RunCommand] python.exe NOT FOUND at this path - this is the likely failure point!"
+        f.WriteLine Now & " [RunCommand] HINT: Run 'where python' in cmd to find correct path"
+    End If
+    f.Close
+
+    ' ----- STEP C: Run the actual Python command -----
+    Dim fullCmd As String
+    fullCmd = "cmd /c " & g_cmd & " > C:\XRTA_Control\python_stdout.txt 2> C:\XRTA_Control\python_stderr.txt"
+
+    Set f = fso.OpenTextFile(g_log_path, 8, True)
+    f.WriteLine Now & " [RunCommand] Running: [" & fullCmd & "]"
+    f.Close
+
+    Dim rc As Long
+    rc = wsh.Run(fullCmd, 0, True)
+
+    Set f = fso.OpenTextFile(g_log_path, 8, True)
+    f.WriteLine Now & " [RunCommand] Python command exit code = " & rc
+    f.Close
+
+    ' ----- STEP D: Read stdout/stderr for diagnostics -----
+    If fso.FileExists("C:\XRTA_Control\python_stdout.txt") Then
+        Dim ts
+        Set ts = fso.OpenTextFile("C:\XRTA_Control\python_stdout.txt", 1, False)
+        Dim stdout_content As String
+        If Not ts.AtEndOfStream Then
+            stdout_content = ts.ReadAll()
+        Else
+            stdout_content = "(empty)"
+        End If
+        ts.Close
+
+        Set f = fso.OpenTextFile(g_log_path, 8, True)
+        f.WriteLine Now & " [RunCommand] Python stdout: [" & stdout_content & "]"
+        f.Close
+    Else
+        Set f = fso.OpenTextFile(g_log_path, 8, True)
+        f.WriteLine Now & " [RunCommand] python_stdout.txt not created"
+        f.Close
+    End If
+
+    If fso.FileExists("C:\XRTA_Control\python_stderr.txt") Then
+        Set ts = fso.OpenTextFile("C:\XRTA_Control\python_stderr.txt", 1, False)
+        Dim stderr_content As String
+        If Not ts.AtEndOfStream Then
+            stderr_content = ts.ReadAll()
+        Else
+            stderr_content = "(empty)"
+        End If
+        ts.Close
+
+        Set f = fso.OpenTextFile(g_log_path, 8, True)
+        f.WriteLine Now & " [RunCommand] Python stderr: [" & stderr_content & "]"
+        f.Close
+    Else
+        Set f = fso.OpenTextFile(g_log_path, 8, True)
+        f.WriteLine Now & " [RunCommand] python_stderr.txt not created"
+        f.Close
+    End If
+
+    ' ----- STEP E: Check if done file was created by Python -----
+    If fso.FileExists("C:\XRTA_Control\angle_done.txt") Then
+        Set f = fso.OpenTextFile(g_log_path, 8, True)
+        f.WriteLine Now & " [RunCommand] angle_done.txt EXISTS - Python completed successfully"
+        f.Close
+    Else
+        Set f = fso.OpenTextFile(g_log_path, 8, True)
+        f.WriteLine Now & " [RunCommand] angle_done.txt NOT FOUND after Python run"
+        f.WriteLine Now & " [RunCommand] HINT: move_stage.py must create C:\XRTA_Control\angle_done.txt"
+        f.WriteLine Now & " [RunCommand] HINT: with the angular error (float) on the first line"
+        f.Close
+    End If
+
+    Set f = fso.OpenTextFile(g_log_path, 8, True)
+    f.WriteLine Now & " [RunCommand] RunCommand complete. Closing form."
+    f.Close
+
+    Set wsh = Nothing
+    Set fso = Nothing
+
+    ' Close the form so OPUS VBW=1 unblocks and the macro continues
+    Form.Close
+End Sub

@@ -1,0 +1,17 @@
+REM This Macro shows how to measure a spectrum
+VARIABLES SECTION
+
+REM When using the macro editor this FILE variable is automatically added after inserting the MeasureSample function
+FILE <$ResultFile 1> = AB;
+
+PROGRAM SECTION
+
+REM The measured spectrum is returned in the FILE Variable
+REM Note that ONLY the experiment path and name are required for measurement commands!
+<$ResultFile 1> = MeasureSample (0, {EXP='Default.xpm', XPP='C:\OPUS_NT\XPM'});
+
+PARAMETER SECTION
+
+
+
+

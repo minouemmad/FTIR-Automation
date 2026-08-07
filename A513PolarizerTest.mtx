@@ -1,0 +1,360 @@
+VARIABLES SECTION
+
+STRING <Title0> = 'A513PolarizerTest.mtx';
+STRING <Version Info> = 'Vs. 1.0,  07.03.2008';
+*NUMERIC <Angle of incidence> = 45.000000000000000;
+*NUMERIC <Start of Polarizer in Steps> = 0.000000000000000;
+*NUMERIC <End of Polarizer in Steps> = 1400.000000000000000;
+*NUMERIC <n Min Pol in Steps> = 0.000000000000000;
+*NUMERIC <n Max Pol in Steps> = 1400.000000000000000;
+*NUMERIC <Polarizer Increment in Steps> = 50.000000000000000;
+*NUMERIC <i> = 0.000000000000000;
+*STRING <Macro Path> = 'C:\Users\Public\Documents\Bruker\OPUS_8.7.10\Macro';
+*STRING <Temp Path for spectra> = 'C:\Users\Public\Documents\Bruker\OPUS_8.7.10\Macro\Temp';
+BUTTON <Start Measurement> = Goto (L_Start_Meas);
+BUTTON <Exit> = Goto (L_Exit);
+*STRING <Path of List>= 'C:\Dokumente und Einstellungen\All Users\Dokumente\FTIR-Messungen';
+STRING <Tab> = '	';
+*STRING <FileDlg Title> = 'Select List Path and Filename:';
+*STRING <FileDlg Init Path> = 'C:\WHA\A513NeuL\Test';
+*STRING <FileDlg Init File> = 'Test26.txt';
+*STRING <FileDlg Flags> = '8200';
+*STRING <FileDlg Filter> = 'Text files (*.txt)|*.txt|All Files (*.*)|*.*';
+*STRING <FileDlg RC> = '0';
+*STRING <FileDlg Msg> = 'OK';
+*STRING <FileDlg Path selected> = 'C:\Dokumente und Einstellungen\All Users\Dokumente\FTIR-Messungen';
+*STRING <FileDlg FileSelected> = 'Test26.txt';
+*STRING <FileDlg Path and File selected> = 'C:\Dokumente und Einstellungen\All Users\Dokumente\FTIR-Messungen\Test26.txt';
+*STRING <FileDlg Flags returned> = '8200';
+*STRING <FileDlg Flags Rev Bin> = '0001000000000100';
+*STRING <FileDlg Filter Index returned> = '0';
+*NUMERIC <k> = 0.000000000000000;
+STRING <strCR> = '';
+STRING <strLF> = '
+';
+BUTTON <Select List> = Goto (L_Select_List);
+*STRING <Filename of List>= 'Test26.txt';
+*STRING <Path and Filename of List> = 'C:\Dokumente und Einstellungen\All Users\Dokumente\FTIR-Messungen\Test26.txt';
+BUTTON <Select Experiment> = Goto (L_Select_EXP);
+*STRING <Path and Filename of Experiment> = 'C:\Programme\OPUS_65\XPM\HSchum\MIR_MCT_A513 (HSchum).XPM';
+*STRING <Path of Experiment> = 'C:\Programme\OPUS_65\XPM\HSchum';
+*STRING <Filename of Experiment> = 'MIR_MCT_A513 (HSchum).XPM';
+*NUMERIC <i> = 0.000000000000000;
+*NUMERIC <Polarizer position> = 0.000000000000000;
+*NUMERIC <n Temp> = 0.000000000000000;
+*STRING <Motor number Polarizer> = '62';
+*NUMERIC <n Steps Polarizer> = 80.000000000000000;
+*STRING <cmd> = 'MOT62=0';
+*STRING <RC Arms> = '40';
+*STRING <RC Polarizer> = '';
+FILE <$ResultFile 1> = Spec;
+*STRING <Report Line> = '1400	4432';
+*STRING <Spectrum PKA> = '4432';
+BUTTON <Delete spectra in Temp Path> = Goto (L_Delete_Spectra);
+FILE <$ResultFile 2> = Spec;
+*STRING <List as OPUS file> = 'Test26.txt.0';
+*NUMERIC <yy> = 2022.000000000000000;
+*NUMERIC <mm> = 2.000000000000000;
+*NUMERIC <dd> = 4.000000000000000;
+*NUMERIC <hh> = 16.000000000000000;
+*NUMERIC <mmin> = 9.000000000000000;
+*NUMERIC <ss> = 59.000000000000000;
+*STRING <Start timestamp> = '4.2.2022  16:9:59';
+*STRING <Line 1> = 'Started at:   4.2.2022  16:9:59';
+*STRING <Line 2> = 'Angle of incidence:   45.00';
+*STRING <Line 3> = 'Experiment:   C:\Programme\OPUS_65\XPM\HSchum\MIR_MCT_A513 (HSchum).XPM';
+*STRING <Line 4> = 'Textfile for List:   C:\Dokumente und Einstellungen\All Users\Dokumente\FTIR-Messungen\Test26.txt';
+*STRING <Line 5> = 'Polarizer to be set in step numbers from:   0  to  1400 by steps of 50';
+*STRING <Line 7> = 'Current polarizer position in steps:    ';
+*STRING <Line 8> = 'Last Result';
+*STRING <Line 9> = 'Highest PKA:        Lowest PKA:     ';
+*NUMERIC <n Min PKA> = 3030.000000000000000;
+*NUMERIC <n Max PKA> = -99999999.000000000000000;
+STRING <strMsg> = 'OK';
+STRING <Split RC> = '0';
+FILE <$ResultFile 3> = Spec;
+*STRING <RC Angle> = '0';
+STRING <Msg Angle> = '';
+
+PROGRAM SECTION
+
+REM A513PolarizerTest.mtx  Vs. 1.0
+REM Measure test spectra to get the PKA values to find the polarizer step numbers for s and p for the A121 at an A513
+REM
+REM 07.04.2008
+REM
+REM W. Hartmann, Bruker Optik GmbH, Leipzig, Germany
+REM wha@brukeroptics.de
+REM
+REM
+REM The list of PKA values is stored as a data point table and loaded after the measurement to store it in OPUS format.
+REM Immediate unload of the list enables the access to the list by other programs.
+REM
+REM Status output:
+REM 1  Start time stamp
+REM 2  Angle of incidence
+REM 3  experiment
+REM 4  List file
+REM 5  Polarizer steps from to in steps
+REM 7 current position of pol.
+REM 8 last value
+REM 9 highest / lowest value
+REM
+REM Last changes:
+REM
+REM 07.3.2008 WHA
+REM polarizer position as integer in the table output
+REM
+REM
+<Macro Path> = GetMacroPath ();
+<Temp Path for spectra> = '<Macro Path>\Temp';
+REM
+REM =============================================================================================
+REM
+Label (L_E1);
+UserDialog ('<Title0>', NODEFAULTBUTTONS, EDIT:'<Angle of incidence>', BLANK, EDIT:'<Start of Polarizer in Steps>', EDIT:'<End of Polarizer in Steps>', EDIT:'<Polarizer Increment in Steps>', BLANK, EDIT:'<Path and Filename of Experiment>', BUTTON:'<Select Experiment>', BLANK, EDIT:'<Path and Filename of List>', BUTTON:'<Select List>', BUTTON:'<Delete spectra in Temp Path>', TEXT:'<Version Info>', BUTTON:'<Start Measurement>+<Exit>');
+REM
+REM =============================================================================================
+REM
+Label (L_Start_Meas);
+REM
+CallMacro ('<Macro Path>\SplitPathFile2.MTX', {'<Path and Filename of Experiment>', '<Path of Experiment>', '<Filename of Experiment>'}, {'<Split RC>', '<Path of Experiment>', '<Filename of Experiment>', '<strMsg>'});
+CallMacro ('<Macro Path>\SplitPathFile2.MTX', {'<Path and Filename of List>', '<Path of List>', '<Filename of List>'}, {'<Split RC>', '<Path of List>', '<Filename of List>', '<strMsg>'});
+REM Get start time:
+GetTime (<yy>, <mm>, <dd>, <hh>, <mmin>, <ss>);
+<Start timestamp> = '<dd>.<mm>.<yy>  <hh>:<mmin>:<ss>';
+REM
+<Line 1> = 'Started at:   <Start timestamp>';
+<Line 2> = 'Angle of incidence:   <[,2]Angle of incidence>';
+<Line 3> = 'Experiment:   <Path and Filename of Experiment>';
+<Line 4> = 'Textfile for List:   <Path and Filename of List>';
+<Line 5> = 'Polarizer to be set in step numbers from:   <[,0]Start of Polarizer in Steps>  to  <[,0]End of Polarizer in Steps> by steps of <[,0]Polarizer Increment in Steps>';
+<Line 7> = 'Current polarizer position in steps:    ';
+<Line 8> = 'Last Result';
+<Line 9> = 'Highest PKA:        Lowest PKA:     ';
+<n Min PKA> = +99999999;
+<n Max PKA> = -99999999;
+StaticMessage (SHOW, {'<Title0>', '  ', '<Line 1>', '<Line 2>', '<Line 3>', '<Line 4>', '<Line 5>', '', '<Line 7>', '<Line 8>', '<Line 9>'});
+REM
+REM List filename for storage as an OPUS file:
+REM
+<List as OPUS file> = '<Filename of List>.0';
+REM
+REM -\\------------
+If (<Start of Polarizer in Steps>, .GT., <End of Polarizer in Steps>);
+REM -----\\------------
+If (<Polarizer Increment in Steps>, .GT., 0);
+REM
+Message ('Start of polarizer in steps is larger than End of Polarizer in steps <strLF>in the case of a positive increment. <strLF><strLF>The values are exchanged to continue.', ON_SCREEN, NO_TIMEOUT);
+<n Temp> = <Start of Polarizer in Steps>;
+<Start of Polarizer in Steps> = <End of Polarizer in Steps>;
+<End of Polarizer in Steps> = <n Temp>;
+Message ('These values were exchanged. Click here to continue.', ON_SCREEN, NO_TIMEOUT);
+<Line 5> = 'Polarizer to be set in step numbers from:   <[,0]Start of Polarizer in Steps>  to  <[,0]End of Polarizer in Steps> by steps of <[,0]Polarizer Increment in Steps>';
+StaticMessage (SHOW, {'<Title0>', '  ', '<Line 1>', '<Line 2>', '<Line 3>', '<Line 4>', '<Line 5>', '', '<Line 7>', '<Line 8>', '<Line 9>'});
+Endif ();
+REM -----//------------
+Endif ();
+REM -//------------
+REM
+REM set angle of incidence:
+REM
+CallMacro ('<Macro Path>\A513sub.MTX', {'<Angle of incidence>', '<Angle of incidence>'}, {'<RC Angle>', '<Msg Angle>'});
+REM
+<i> = 0;
+<Polarizer position> = <Start of Polarizer in Steps>;
+REM
+REM ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\\ start of loop
+REM
+Label (L_Loop);
+REM
+REM reset polarizer to 0 each time:
+REM
+<cmd> = 'MOT<Motor number Polarizer>=0';
+<RC Polarizer> = SendCommand (0, {UNI='<cmd>'});
+REM
+REM set polarizer to this new position:
+REM
+<cmd> = 'MOT<Motor number Polarizer>=<[,0]Polarizer position>';
+<RC Polarizer> = SendCommand (0, {UNI='<cmd>'});
+REM
+<Line 7> = 'Current polarizer position in steps:   <[,0]Polarizer position> ';
+StaticMessage (SHOW, {'<Title0>', '  ', '<Line 1>', '<Line 2>', '<Line 3>', '<Line 4>', '<Line 5>', '', '<Line 7>', '<Line 8>', '<Line 9>'});
+REM
+REM Measure this position to get the peak amplitude PKA, store spectrum to temp path:
+REM
+<$ResultFile 1> = MeasureSample (0, {EXP='<Filename of Experiment>', XPP='<Path of Experiment>', NAM='Work.0', PTH='<Temp Path for spectra>'});
+<Spectrum PKA> = GetParameter ([<$ResultFile 1>:Spec], PKA);
+Unload ([<$ResultFile 1>:Spec], {});
+If ('<Spectrum PKA>', .GT., <n Max PKA>);
+<n Max PKA> = <Spectrum PKA>;
+Endif ();
+If ('<Spectrum PKA>', .LT., <n Min PKA>);
+<n Min PKA> = <Spectrum PKA>;
+Endif ();
+REM
+<Line 8> = 'Last Result:  PKA  <[,0]Spectrum PKA>  at polarizer position  <[,0]Polarizer position> steps';
+<Line 9> = 'Highest PKA:   <[,0]n Max PKA>     Lowest PKA:  <[,0]n Min PKA>   ';
+StaticMessage (SHOW, {'<Title0>', '  ', '<Line 1>', '<Line 2>', '<Line 3>', '<Line 4>', '<Line 5>', '', '<Line 7>', '<Line 8>', '<Line 9>'});
+REM
+<Report Line> = '<[,0]Polarizer position><Tab><Spectrum PKA>';
+TextToFile ('<Path of List>', '<Filename of List>', '<Report Line>', APPEND_TEXT);
+REM
+REM increment and check for an additional polarizator position wished:
+REM
+<i> = <i> + 1;
+<Polarizer position> = <Polarizer position> + <Polarizer Increment in Steps>;
+REM
+REM -\\------------
+If (<Polarizer Increment in Steps>, .GT., 0);
+REM -----\\------------
+If (<Polarizer position>, .LTEQ., <End of Polarizer in Steps>);
+Goto (L_Loop);
+Endif ();
+REM -----//------------
+Endif ();
+REM -//------------
+REM
+REM -\\------------
+If (<Polarizer Increment in Steps>, .LT., 0);
+REM -----\\------------
+If (<Polarizer position>, .GTEQ., <End of Polarizer in Steps>);
+Goto (L_Loop);
+Endif ();
+REM -----//------------
+Endif ();
+REM -//------------
+REM
+REM
+REM ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~// end of loop
+REM
+REM  load list as a data point table:
+<$ResultFile 2> = LoadDataPointTable (, {DAP='<Path of List>', DAF='<Filename of List>', DBT=4111, QD2=1, XCO=1, YCO=2});
+REM
+REM store in OPUS format as a file with OPUS extension, as Table.txt.0 in the case of a list Table.txt for example:
+REM
+SaveAs ([<$ResultFile 2>:Spec], {DAP='<Path of List>', OEX='0', SAN='<List as OPUS file>', COF=2});
+REM
+REM unload DPT to enable the access to this text by other programs:
+Unload ([<$ResultFile 2>:Spec], {});
+REM
+REM load the same graphics as an OPUS file:
+<$ResultFile 3> = Load (0, {COF=0, DAP='<Path of List>', DAF='<List as OPUS file>', DBT=0});
+Goto (L_E1);
+REM
+REM =============================================================================================
+REM
+Label (L_Delete_Spectra);
+Delete ('<Temp Path for spectra>\Work.*');
+Goto (L_E1);
+REM
+REM =============================================================================================
+REM
+Label (L_Select_EXP);
+REM
+REM  Select Experiment in a file dialog:
+REM
+REM
+CallMacro ('<Macro Path>\SplitPathFile2.MTX', {'<Path and Filename of Experiment>'}, {'<Split RC>', '<Path of Experiment>', '<Filename of Experiment>', '<strMsg>'});
+REM
+REM -\\------------
+If ('<Split RC>', .EQ., '0');
+Else ();
+Message ('Error in splitting path and filename of Experiment,<strLF><Split Msg>, <strLF>the previous selection was restored:  <strLF><strLF><Path and Filename of Experiment> <strLF><strLF>', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+REM
+<FileDlg Title> = 'Select Experiment Path and Filename:';
+<FileDlg Init Path> = '<Path of Experiment>';
+<FileDlg Init File> = '<Filename of Experiment>';
+REM
+REM 4 hex, no "read only"-Checkbox,
+REM file must exist, if file not found, an error message is generated:
+<FileDlg Flags> = '4100';
+REM
+<FileDlg Filter> = 'Experiment files (*.xpm)|*.xpm|All Files (*.*)|*.*';
+REM
+REM (Macro call for FileDlg1.exe:)
+CallMacro ('<Macro Path>\FileDlg1.mtx', {'<FileDlg Title>', '<FileDlg Init Path>', '', '<FileDlg Init File>', '<FileDlg Flags>', '<FileDlg Filter>'}, {'<FileDlg RC>', '<FileDlg Msg>', '<FileDlg Path selected>', '<FileDlg FileSelected>', '<FileDlg Path and File selected>', '<FileDlg Flags returned>', '<FileDlg Flags Rev Bin>', '<FileDlg Filter Index returned>'});
+REM
+REM -\\------------
+If ('<FileDlg RC>', .EQ., '0');
+REM
+<Path and Filename of Experiment> = '<FileDlg Path and File selected>';
+<Path of Experiment> = '<FileDlg Path selected>';
+<Filename of Experiment> = '<FileDlg FileSelected>';
+<k> = <FileDlg Filter Index returned>;
+REM
+REM -==------------
+Else ();
+Message ('»»»»»»»»    Caution:   ««««««««<strLF><strLF>The file dialog for the Experiment was aborted, <strLF>the previous selection was restored: <strLF><strLF><Path and Filename of Experiment><strLF><strLF>', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+REM
+Goto (L_E1);
+REM
+REM =============================================================================================
+REM
+REM
+Label (L_Select_List);
+REM
+REM
+CallMacro ('<Macro Path>\SplitPathFile2.MTX', {'<Path and Filename of Experiment>'}, {'<Split RC>', '<Path of Experiment>', '<Filename of Experiment>', '<strMsg>'});
+REM
+REM -\\------------
+If ('<Split RC>', .EQ., '0');
+Else ();
+Message ('Error in splitting path and filename of Experiment,<strLF><Split Msg>, <strLF>the previous selection was restored:  <strLF><strLF><Path and Filename of Experiment> <strLF><strLF>', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+REM
+REM
+<FileDlg Title> = 'Select List Path and Filename:';
+<FileDlg Init Path> = '<Path of List>';
+<FileDlg Init File> = '<Filename of List>';
+REM
+REM 4 hex, no "read only"-Checkbox:
+REM if file not found, a message is generated, a new file is allowed:
+<FileDlg Flags> = '8200';
+REM
+<FileDlg Filter> = 'Text files (*.txt)|*.txt|All Files (*.*)|*.*';
+REM
+REM (Macro call for FileDlg1.exe:)
+CallMacro ('<Macro Path>\FileDlg1.mtx', {'<FileDlg Title>', '<FileDlg Init Path>', '', '<FileDlg Init File>', '<FileDlg Flags>', '<FileDlg Filter>'}, {'<FileDlg RC>', '<FileDlg Msg>', '<FileDlg Path selected>', '<FileDlg FileSelected>', '<FileDlg Path and File selected>', '<FileDlg Flags returned>', '<FileDlg Flags Rev Bin>', '<FileDlg Filter Index returned>'});
+REM
+REM -\\------------
+If ('<FileDlg RC>', .EQ., '0');
+REM
+<Path and Filename of List> = '<FileDlg Path and File selected>';
+<Path of List> = '<FileDlg Path selected>';
+<Filename of List> = '<FileDlg FileSelected>';
+<k> = <FileDlg Filter Index returned>;
+REM
+REM -==------------
+Else ();
+Message ('»»»»»»»»    Caution:   ««««««««<strLF><strLF>The file dialog for the List was aborted, <strLF>the previous selection was restored: <strLF><strLF><Path and Filename of List><strLF><strLF>', ON_SCREEN, NO_TIMEOUT);
+Endif ();
+REM -//------------
+REM
+Goto (L_E1);
+REM
+REM =============================================================================================
+REM
+Label (L_Exit);
+
+PARAMETER SECTION
+
+LB6=|| |RunMacro 1| |LoadDataPointTable 1| |Load 1 C:\Prog\A513_1.05|;
+LB0=SNM CNM NPT;
+YCO=2;
+XCO=1;
+QD2=1;
+QD1=10000;
+IFN=DEFAULT;
+INM=DEFAULT;
+IFP=C:\Programme\OPUS_65\METHODS;
+INP=C:\Programme\OPUS_65\METHODS;
+DPA=5;
+DPO=5;
+SEP=,;
+  

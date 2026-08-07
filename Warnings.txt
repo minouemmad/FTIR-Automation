@@ -1,0 +1,17 @@
+Vorsicht / Caution: 
+===================
+
+Routinen in diesem Verzeichnis dürfen nicht für die Luft/Wasser-Reflexionseinheit A511 verwendet werden.
+
+Die A513-Routinen sind ausschließlich für Tensor- und Vertex-Elektroniken bestimmt.
+Sie konnten nicht an alten A513 und AQP-Optiken getestet werden
+
+
+
+Routines in this folder may not be used for the A511 Air/Water interface reflexion unit.
+
+The A513 routines are only for systems with Tensor and Vertex electronics.
+It was not possible to test them with old AQP systems or old A513.
+
+
+WHA

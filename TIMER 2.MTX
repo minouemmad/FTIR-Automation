@@ -1,0 +1,17 @@
+VARIABLES SECTION
+
+NUMERIC <Hour> = 0;
+NUMERIC <Minute> = 0;
+NUMERIC <Second> = 0;
+
+PROGRAM SECTION
+
+GetTime (0, 0, 0, <Hour>, <Minute>, <Second>);
+<Minute> = <Minute> + 1;
+Timer (WAITUNTIL, <Hour>:<Minute>:<Second>);
+Message ('It is <Hour>::<Minute>::<Second>', ON_SCREEN, NO_TIMEOUT);
+
+PARAMETER SECTION
+
+
+
