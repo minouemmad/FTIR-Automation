@@ -1,3 +1,5 @@
+# XRTA call chain (how OPUS talks to Python)
+
 A513List.mtx (the parent macro that runs your full measurement sequence) calls XRTA_Rotation.mtx and passes it a target angle.
 
 XRTA_Rotation.mtx (the OPUS macro): 

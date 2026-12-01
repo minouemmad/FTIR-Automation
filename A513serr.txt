@@ -1,3 +1,0 @@
-Error in macro execution
-Error in line 86
-Cannot execute command line SendCommand (0, {UNI='mor58=-113', MOP='UNI'});

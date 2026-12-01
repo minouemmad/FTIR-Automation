@@ -1,0 +1,18 @@
+# Runtime handshake files and logs written on the instrument PC
+XRTA_Control/angle_cmd.txt
+XRTA_Control/angle_done.txt
+XRTA_Control/*log*.txt
+XRTA_Control/diag_*.txt
+XRTA_Control/python_output.txt
+__pycache__/
+*.pyc
+# Stray OPUS scratch/log output
+*Log*.txt
+err*.txt
+*serr.txt
+Warnings.txt
+XRTA_Control/xrta_diag.txt
+Leer*.txt
+Test1.txt
+NoBlanks.txt
+ReplaceChar.txt
