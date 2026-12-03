@@ -24,12 +24,6 @@ flowchart LR
 | Motion control | Python, Xeryon XRTA rotation stage | Closed-loop rotation to a target angle; reports residual angular error |
 | Auxiliary actuation | Arduino (C++), serial protocol | Drives a linear actuator through an H-bridge with PWM speed control |
 
-## Why it is non-trivial
-
-- **Cross-language orchestration.** OPUS's macro language has no native hardware or Python interface. The bridge is a command/done-file protocol, plus a launcher that works around OPUS passing unquoted paths with spaces to `CreateProcess`.
-- **Hardware in the loop.** Each measurement is gated on the stage reporting its final angular error, so a failed move is caught and not silently measured.
-- **Reproducible sweeps.** Angles, scan counts, reference handling and file naming are parameterised, so a full angle series runs unattended.
-
 ## Repository layout
 
 ```
