@@ -1,10 +1,8 @@
 # FTIR-ATR-Automation
 
-**Closed-loop automation of angle-resolved FTIR-ATR spectroscopy, coupling a Bruker OPUS spectrometer to custom motion hardware.**
+**Automation scripts for angle-resolved FTIR-ATR spectroscopy, pairing a Bruker OPUS spectrometer to custom motion hardware.**
 
-Measuring how an infrared spectrum changes with angle of incidence normally means stopping, rotating a stage by hand, re-aligning and re-measuring for every angle. This project removes the human from that loop. A single OPUS macro steps through a list of angles; for each one it rotates the sample stage, confirms the position, and acquires the spectrum, with no operator input.
-
-The interesting part is the glue: three vendor ecosystems that were never designed to talk to each other are made to work as one instrument.
+Measuring how an infrared spectrum changes with angle of incidence normally means stopping, rotating a stage by hand, re-aligning and re-measuring for every angle. This project uses a single macro to step through a list of angles; for each one it rotates the sample stage, confirms the position, and acquires the spectrum, with no operator input.
 
 ## Architecture
 
@@ -45,7 +43,6 @@ Runs on the Windows instrument PC with OPUS 8.x and Python 3 with `pyserial`.
 2. Set the stage and actuator COM ports in `XRTA_Control/move_stage.py`.
 3. Edit the angle list (see `opus_macros/measurement/example_angles.txt`), then run `A513List.mtx` from OPUS.
 
-See [`docs/xrta_call_chain.md`](docs/xrta_call_chain.md) for the step-by-step control flow.
 
 ## Status
 
